@@ -1,19 +1,19 @@
 {
-    "name": "Nabster Tsr Study Buddy",
-    "short_name": "Nabster Study",
-    "description": "AI-powered study companion by Nabster Tsr",
-    "start_url": "/",
+    "name": "Study Buddy",
+    "short_name": "Study Buddy",
+    "description": "AI homework help that teaches the method, not just the answer. By Nabster Tsr.",
+    "start_url": "./",
     "display": "standalone",
     "background_color": "#ffffff",
-    "theme_color": "#4f46e5",
+    "theme_color": "#2563eb",
     "icons": [
         {
-            "src": "/icon.png",
+            "src": "./icon.png",
             "sizes": "192x192",
             "type": "image/png"
         },
         {
-            "src": "/icon.png",
+            "src": "./icon.png",
             "sizes": "512x512",
             "type": "image/png"
         }
