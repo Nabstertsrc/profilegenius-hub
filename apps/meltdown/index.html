@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MELTDOWN — 3D Lava Runner</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌋</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        :root {
+            --lava:    #ff4400;
+            --lava2:   #ff8800;
+            --rock:    #1a0800;
+            --dark:    #080200;
+            --accent:  #ffcc00;
+            --glow:    rgba(255,80,0,0.6);
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Exo 2', 'Segoe UI', sans-serif;
+            touch-action: none; /* Prevent scroll/zoom jank on Android */
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* ── SPLASH SCREEN ──────────────────────────── */
+        #app-splash {
+            position: fixed; inset: 0; background: #000; z-index: 99999;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+        .splash-content { text-align: center; }
+        .splash-logo {
+            font-size: 72px; font-weight: 900; letter-spacing: -1px;
+            background: linear-gradient(135deg, #ff6600, #ffcc00);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 30px rgba(255,100,0,0.8));
+            margin-bottom: 12px;
+        }
+        .splash-credits {
+            font-size: 20px; color: #ffaa66; font-weight: 700; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 30px; opacity: 0.9;
+        }
+        .splash-spinner {
+            width: 50px; height: 50px; border: 4px solid rgba(255,100,0,0.25);
+            border-top-color: #ff6600; border-radius: 50%;
+            animation: spin 1s linear infinite; margin: 0 auto;
+        }
+
+        /* ── CANVAS LAYERS ─────────────────────────── */
+        #gameCanvas {
+            position: absolute; top:0; left:0;
+            width: 100%; height: 100%;
+            z-index: 2; pointer-events: none;
+            image-rendering: pixelated;
+        }
+
+        /* ── GAME OVER / WIN UI ─────────────────────── */
+        #ui {
+            position: fixed; top:50%; left:50%;
+            transform: translate(-50%,-50%);
+            pointer-events: none; text-align: center; color: white;
+            display: none;
+            background: linear-gradient(135deg,rgba(10,3,0,0.97),rgba(30,8,0,0.97));
+            padding: 50px 60px; border-radius: 24px;
+            border: 2px solid var(--lava);
+            box-shadow: 0 0 60px var(--glow), inset 0 0 30px rgba(255,68,0,0.08);
+            z-index: 1000;
+        }
+        #ui h1 {
+            font-size: 52px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 4px;
+            background: linear-gradient(135deg,#ff6600,#ffcc00);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        #ui p { font-size: 22px; margin-bottom: 28px; opacity: 0.8; color:#ffcc88; }
+
+        /* ── BUTTONS ──────────────────────────────────── */
+        .btn {
+            pointer-events: auto;
+            background: linear-gradient(135deg,#ff4400,#cc2200);
+            color: #fff; padding: 14px 36px;
+            font-size: 18px; font-weight: 700; font-family: inherit;
+            border: 2px solid rgba(255,150,0,0.4);
+            border-radius: 50px; cursor: pointer;
+            transition: all 0.2s; text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 20px rgba(255,68,0,0.4);
+        }
+        .btn:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255,68,0,0.7);
+            background: linear-gradient(135deg,#ff6600,#ff3300);
+        }
+        .btn-ghost {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,100,0,0.35);
+            color: #ffaa66;
+            box-shadow: none;
+        }
+        .btn-ghost:hover { background: rgba(255,68,0,0.15); }
+
+        /* ── MAIN MENU ────────────────────────────────── */
+        #menu-overlay {
+            position: fixed; top:0; left:0; width:100%; height:100%;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 2000; overflow-y: auto;
+            background: transparent;
+        }
+        /* Animated lava background panels */
+        #menu-overlay::before {
+            content:''; position:fixed; inset:0; z-index:-1;
+            background:
+                radial-gradient(ellipse at 50% 100%, rgba(255,80,0,0.55) 0%, transparent 60%),
+                radial-gradient(ellipse at 30% 80%, rgba(180,30,0,0.4) 0%, transparent 45%),
+                radial-gradient(ellipse at 70% 90%, rgba(255,50,0,0.35) 0%, transparent 40%),
+                linear-gradient(180deg,#000 0%,#0d0200 40%,#1a0600 70%,#3d0c00 100%);
+            animation: lavaGlow 4s ease-in-out infinite alternate;
+            will-change: opacity, filter;
+        }
+        @keyframes lavaGlow {
+            0%  { opacity:0.85; }
+            100%{ opacity:1.0; filter: brightness(1.12); }
+        }
+
+        /* Grid lines */
+        #menu-overlay::after {
+            content:''; position:fixed; inset:0; z-index:-1;
+            background-image:
+                linear-gradient(rgba(255,68,0,0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,68,0,0.07) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridScroll 20s linear infinite;
+        }
+        @keyframes gridScroll { to { background-position: 0 60px; } }
+
+        /* Title */
+        #game-title {
+            font-size: 96px; font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg,#ff6600 0%,#ffcc00 50%,#ff3300 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 30px rgba(255,100,0,0.8));
+            animation: titlePulse 2s ease-in-out infinite alternate;
+            margin-bottom: 6px; line-height: 1;
+        }
+        @keyframes titlePulse {
+            0%  { filter: drop-shadow(0 0 20px rgba(255,100,0,0.6)); }
+            100%{ filter: drop-shadow(0 0 50px rgba(255,140,0,1.0)); }
+        }
+        #menu-subtitle {
+            color:#ff9955; font-size:18px; font-weight:600;
+            letter-spacing:8px; text-transform:uppercase;
+            opacity:0.85; margin-bottom:40px;
+        }
+
+        /* Menu panel */
+        .menu-panel {
+            background: rgba(8,2,0,0.75);
+            border: 1px solid rgba(255,80,0,0.35);
+            border-radius: 20px;
+            padding: 28px 36px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 40px rgba(255,50,0,0.15), inset 0 1px 0 rgba(255,120,0,0.15);
+            width: min(960px, 95vw);
+            margin-bottom: 20px;
+        }
+        .panel-label {
+            font-size:11px; font-weight:700; letter-spacing:4px;
+            color:var(--lava); text-transform:uppercase;
+            margin-bottom:14px; opacity:0.7;
+        }
+
+        /* Menu action buttons row */
+        .menu-actions { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-bottom:0; }
+
+        /* ── CHARACTER SELECT SCREEN (separate) ────── */
+        #char-screen {
+            display:none; position:fixed; inset:0; z-index:2100;
+            flex-direction:column; justify-content:center; align-items:center;
+            overflow-y:auto;
+        }
+        #char-screen::before {
+            content:''; position:fixed; inset:0; z-index:-1;
+            background:
+                radial-gradient(ellipse at 50% 100%, rgba(255,80,0,0.55) 0%, transparent 60%),
+                linear-gradient(180deg,#000 0%,#0d0200 40%,#1a0600 70%,#3d0c00 100%);
+            animation: lavaGlow 4s ease-in-out infinite alternate;
+        }
+        #char-screen::after {
+            content:''; position:fixed; inset:0; z-index:-1;
+            background-image:
+                linear-gradient(rgba(255,68,0,0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,68,0,0.07) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        #char-screen-title {
+            font-size:52px; font-weight:900;
+            background: linear-gradient(135deg,#ff6600,#ffcc00);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+            filter:drop-shadow(0 0 20px rgba(255,100,0,0.7));
+            margin-bottom:6px;
+        }
+        #char-screen-sub {
+            color:#ff9955; font-size:13px; letter-spacing:6px; font-weight:600;
+            text-transform:uppercase; margin-bottom:30px; opacity:0.7;
+        }
+
+        #char-select {
+            display: flex; gap: 16px; flex-wrap: wrap;
+            justify-content: center; max-width: 1000px;
+            margin-bottom: 28px;
+        }
+        .char-card {
+            background: rgba(255,255,255,0.04);
+            padding: 22px 18px; border-radius: 18px;
+            border: 1.5px solid rgba(255,100,0,0.25);
+            cursor: pointer; transition: all 0.25s;
+            width: 140px; min-height: 130px;
+            pointer-events: auto; text-align:center;
+            position:relative; overflow:hidden;
+        }
+        .char-card::before {
+            content:''; position:absolute; inset:0; border-radius:18px;
+            background: linear-gradient(135deg,transparent 60%,rgba(255,80,0,0.08));
+            opacity:0; transition:opacity 0.25s;
+        }
+        .char-card:hover { transform:translateY(-8px) scale(1.04); border-color:rgba(255,100,0,0.7); box-shadow:0 12px 30px rgba(255,68,0,0.4); }
+        .char-card:hover::before { opacity:1; }
+        .char-card.selected {
+            border-color: var(--accent);
+            background: rgba(255,180,0,0.12);
+            box-shadow: 0 0 25px rgba(255,180,0,0.4);
+        }
+        .char-card.locked { opacity:0.4; cursor:not-allowed; }
+        .char-icon { font-size:32px; margin-bottom:8px; }
+        .char-card h3 { color:#fff; font-size:13px; font-weight:700; letter-spacing:2px; margin-bottom:4px; }
+        .char-power { font-size:11px; font-weight:700; letter-spacing:1px; padding:2px 8px; border-radius:20px; display:inline-block; margin-bottom:4px; }
+        .char-card p { color:rgba(255,200,150,0.65); font-size:10px; line-height:1.4; }
+        .char-locked-tag { font-size:10px; color:#ff6644; font-weight:700; letter-spacing:1px; }
+
+        /* ── SETTINGS PANEL ──────────────────────────── */
+        .settings-row { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+        .setting-btn {
+            background: rgba(255,255,255,0.06); color:#ffaa66;
+            border: 1.5px solid rgba(255,80,0,0.3); border-radius:12px;
+            padding: 10px 20px; font-size:14px; font-weight:700;
+            font-family:inherit; cursor:pointer; transition:all 0.2s;
+            text-transform:uppercase; letter-spacing:1px;
+        }
+        .setting-btn:hover { background:rgba(255,68,0,0.2); border-color:var(--lava); }
+        .setting-btn.active { background:rgba(255,68,0,0.25); border-color:#ff6600; color:#ffdd88; }
+
+        /* ── STORE / LEVEL SELECT overlays ──────────── */
+        .fullscreen-overlay {
+            display:none; position:fixed; inset:0;
+            background:rgba(4,1,0,0.96);
+            z-index:3000; flex-direction:column;
+            align-items:center; justify-content:flex-start;
+            overflow-y:auto; padding:40px 20px;
+        }
+        .overlay-title {
+            font-size:44px; font-weight:900;
+            background: linear-gradient(135deg,#ff6600,#ffcc00);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+            margin-bottom:8px;
+        }
+        .overlay-sub { color:#ff9955; font-size:13px; letter-spacing:5px; margin-bottom:28px; opacity:0.7; }
+        #store-coins { color:#ffcc00; font-size:20px; font-weight:700; margin-bottom:24px; }
+
+        .store-section-title {
+            color:#ff7744; font-size:12px; font-weight:700;
+            letter-spacing:4px; text-transform:uppercase;
+            width:100%; max-width:900px; margin:24px 0 12px;
+            border-bottom:1px solid rgba(255,80,0,0.2); padding-bottom:8px;
+        }
+        #store-grid {
+            display: flex; gap:14px; flex-wrap:wrap;
+            justify-content:center; max-width:900px; width:100%;
+        }
+        #level-grid {
+            display:grid; grid-template-columns:repeat(auto-fill, minmax(52px,1fr));
+            gap:10px; max-width:700px; width:100%;
+            max-height:55vh; overflow-y:auto; padding:4px;
+        }
+        .level-btn {
+            padding:12px 6px; border-radius:8px; text-align:center;
+            font-weight:700; font-size:14px; font-family:inherit; cursor:pointer;
+            transition:all 0.2s; border:1.5px solid rgba(255,80,0,0.3);
+        }
+        .level-btn.unlocked { background:rgba(255,68,0,0.25); color:#ffaa66; }
+        .level-btn.unlocked:hover { background:rgba(255,68,0,0.5); transform:scale(1.1); }
+        .level-btn.locked { background:rgba(20,10,5,0.8); color:#442211; cursor:default; }
+
+        /* ── IN-GAME UI ───────────────────────────────── */
+        #mobile-controls {
+            display: none; position:fixed; bottom:0;
+            width:100%; padding:0 24px;
+            padding-bottom: max(24px, env(safe-area-inset-bottom, 24px));
+            z-index:5000; pointer-events:none;
+            touch-action: none;
+        }
+        .m-row { display:flex; justify-content:space-between; align-items:flex-end; pointer-events:none; }
+        .m-btn {
+            pointer-events: auto; width:80px; height:80px;
+            background: rgba(255,80,0,0.22);
+            border: 2px solid rgba(255,120,0,0.65);
+            border-radius:24px; display:flex; justify-content:center; align-items:center;
+            color: #fff; font-weight:bold; font-size:26px;
+            user-select:none; -webkit-user-select:none;
+            -webkit-tap-highlight-color:transparent;
+            transition: background 0.08s, transform 0.08s;
+            box-shadow: 0 0 15px rgba(255,80,0,0.3);
+            touch-action: none;
+        }
+        .m-btn:active { background:rgba(255,80,0,0.55); transform:scale(0.85); box-shadow: 0 0 25px rgba(255,80,0,0.6); }
+        .d-pad { display:flex; gap:16px; }
+        .action-pad { display:flex; gap:20px; }
+        .power-btn { border-color:#ffcc00; background:rgba(255,180,0,0.22); color:#ffcc00; box-shadow: 0 0 15px rgba(255,180,0,0.3); }
+        @media (max-width: 1024px), (pointer: coarse) { #mobile-controls { display:block; } }
+
+        /* ── PAYMENT OVERLAY ─────────────────────────── */
+        #payment-overlay {
+            display:none; position:fixed; inset:0;
+            background:rgba(0,0,0,0.92); z-index:9999;
+            flex-direction:column; align-items:center; justify-content:center; color:white;
+        }
+        .pay-box {
+            padding:40px 50px; border:2px solid rgba(255,80,0,0.5);
+            border-radius:20px; text-align:center;
+            background:rgba(10,3,0,0.95);
+            box-shadow:0 0 40px rgba(255,50,0,0.3);
+        }
+        .pay-box h2 { font-size:24px; margin-bottom:14px; color:#ffaa66; }
+        #pay-amount { font-size:28px; color:#ffcc00; font-weight:900; margin:16px 0; }
+        .loader { width:44px; height:44px; border:4px solid rgba(255,100,0,0.3);
+            border-top-color:#ff6600; border-radius:50%;
+            animation:spin 0.9s linear infinite; margin:20px auto; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width:6px; }
+        ::-webkit-scrollbar-track { background:rgba(10,3,0,0.5); }
+        ::-webkit-scrollbar-thumb { background:rgba(255,80,0,0.4); border-radius:3px; }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── SPLASH SCREEN ─── -->
+    <div id="app-splash">
+        <div class="splash-content">
+            <h1 class="splash-logo">MELTDOWN</h1>
+            <p class="splash-credits">Made by Nabstertsr</p>
+            <div class="splash-spinner"></div>
+        </div>
+    </div>
+
+    <!-- ── THE 2D GAME CANVAS ── -->
+    <canvas id="gameCanvas" width="1000" height="600"></canvas>
+
+    <!-- ─── IN-GAME WIN / OVER ─── -->
+    <div id="ui">
+        <h1 id="ui-title">Level Clear!</h1>
+        <p id="ui-msg">Score: 100</p>
+        <div id="ui-buttons" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn" id="next-btn" onclick="nextLevel()">Next Level ▶</button>
+            <button class="btn btn-ghost" id="retry-btn" style="display:none;" onclick="retryLevel()">↺ Retry</button>
+            <button class="btn btn-ghost" id="menu-btn" onclick="goToMenu()">☰ Menu</button>
+        </div>
+    </div>
+
+    <!-- ─── IN-GAME TOP SETTINGS BAR ─── -->
+    <div id="ingame-bar" style="position:fixed; top:12px; right:12px; z-index:4500; display:flex; gap:10px; pointer-events:auto;">
+        <button class="setting-btn" id="btn-ingame-spd" onclick="toggleSpeed()" style="padding:6px 12px; font-size:12px; background:rgba(8,2,0,0.7);">
+            ⚡ <span id="ingame-speed-status">1.0×</span>
+        </button>
+        <button class="setting-btn" id="btn-ingame-3d" onclick="toggle3D()" style="padding:6px 12px; font-size:12px; background:rgba(8,2,0,0.7);">
+            🌐 3D
+        </button>
+        <button class="setting-btn" onclick="goToMenu()" style="padding:6px 12px; font-size:12px; background:rgba(8,2,0,0.7); color:#ff4400; border-color:rgba(255,50,0,0.4);">
+            ⚙ Menu
+        </button>
+    </div>
+
+    <!-- ─── MOBILE CONTROLS ─── -->
+    <div id="mobile-controls">
+        <div class="m-row">
+            <div class="d-pad">
+                <div class="m-btn" id="m-left">←</div>
+                <div class="m-btn" id="m-right">→</div>
+            </div>
+            <div class="action-pad">
+                <div class="m-btn" id="m-jump">▲</div>
+                <div class="m-btn power-btn" id="m-power">⚡</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── PAYMENT OVERLAY ─── -->
+    <div id="payment-overlay">
+        <div class="pay-box">
+            <h2>Processing Payment…</h2>
+            <p id="pay-amount">R 0.00</p>
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         MAIN MENU OVERLAY
+    ═══════════════════════════════════════ -->
+    <div id="menu-overlay">
+        <h1 id="game-title">MELTDOWN</h1>
+        <p id="menu-subtitle">Survive the volcanic apocalypse</p>
+
+        <!-- Primary actions -->
+        <div class="menu-panel" style="text-align:center; padding:24px 36px;">
+            <div class="menu-actions">
+                <button class="btn" id="play-btn" onclick="goToCharSelect()">▶ Play</button>
+                <button class="btn btn-ghost" onclick="showLevelSelect()">☰ Levels</button>
+                <button class="btn btn-ghost" onclick="showStore()">🏪 Store</button>
+            </div>
+        </div>
+
+        <!-- Settings -->
+        <div class="menu-panel">
+            <div class="panel-label">⚙ Settings</div>
+            <div class="settings-row">
+                <button class="setting-btn" id="btn-3d" onclick="toggle3D()">
+                    🌐 3D Mode: <span id="3d-status">OFF</span>
+                </button>
+                <button class="setting-btn" id="btn-spd" onclick="toggleSpeed()">
+                    ⚡ Speed: <span id="speed-status">1.0×</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- In-Game Instructions with Ice-Like Text -->
+        <div class="menu-panel" style="margin-top: 10px;">
+            <div class="panel-label" style="color: #aae0ff; text-shadow: 0 0 10px rgba(0, 180, 255, 0.6);">❄ Instructions</div>
+            <div style="text-align: left; line-height: 1.6; font-size: 14px;">
+                <p style="margin-bottom: 8px; font-weight: 700; color: #d0f0ff; text-shadow: 0 0 8px rgba(180, 240, 255, 0.8); font-family: 'Exo 2', sans-serif;">
+                    ❄ MOVEMENT: Use <span style="color:#00ffff; text-shadow:0 0 6px rgba(0,255,255,0.5);">A / D</span> or <span style="color:#00ffff; text-shadow:0 0 6px rgba(0,255,255,0.5);">← / → Arrow Keys</span> to run.
+                </p>
+                <p style="margin-bottom: 8px; font-weight: 700; color: #d0f0ff; text-shadow: 0 0 8px rgba(180, 240, 255, 0.8); font-family: 'Exo 2', sans-serif;">
+                    ❄ JUMPING: Press <span style="color:#00ffff; text-shadow:0 0 6px rgba(0,255,255,0.5);">W</span> or <span style="color:#00ffff; text-shadow:0 0 6px rgba(0,255,255,0.5);">▲ Arrow Key</span> or <span style="color:#00ffff; text-shadow:0 0 6px rgba(0,255,255,0.5);">Spacebar</span> (Double jump is allowed!).
+                </p>
+                <p style="margin-bottom: 8px; font-weight: 700; color: #d0f0ff; text-shadow: 0 0 8px rgba(180, 240, 255, 0.8); font-family: 'Exo 2', sans-serif;">
+                    ❄ SPECIAL POWER: Press <span style="color:#00ffff; text-shadow:0 0 6px rgba(0,255,255,0.5);">Shift Key</span> to trigger your character's ability.
+                </p>
+                <p style="font-weight: 700; color: #d0f0ff; text-shadow: 0 0 8px rgba(180, 240, 255, 0.8); font-family: 'Exo 2', sans-serif;">
+                    ❄ POWER ITEMS: Press keys <span style="color:#00ffff; text-shadow:0 0 6px rgba(0,255,255,0.5);">1, 2, 3, or 4</span> to use purchased power-ups!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         CHARACTER SELECT SCREEN
+    ═══════════════════════════════════════ -->
+    <div id="char-screen">
+        <h2 id="char-screen-title">Choose Your Champion</h2>
+        <p id="char-screen-sub">Select character</p>
+
+        <div id="char-select"></div>
+
+        <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+            <button class="btn" id="char-play-btn" onclick="confirmCharAndPlay()">🔥 Enter the Meltdown</button>
+            <button class="btn btn-ghost" onclick="backToMenu()">← Back</button>
+            <button class="btn btn-ghost" onclick="showStore()">🏪 Store</button>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         STORE
+    ═══════════════════════════════════════ -->
+    <div id="store-overlay" class="fullscreen-overlay">
+        <h1 class="overlay-title">🏪 Character Store</h1>
+        <p class="overlay-sub">Spend your gems</p>
+        <p id="store-coins">GEMS: 0</p>
+        <div id="store-grid"></div>
+        <button class="btn btn-ghost" style="margin-top:32px;" onclick="closeStore()">← Back</button>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         LEVEL SELECT
+    ═══════════════════════════════════════ -->
+    <div id="level-select" class="fullscreen-overlay">
+        <h1 class="overlay-title">Select Level</h1>
+        <p class="overlay-sub">Choose your arena</p>
+        <div id="level-grid"></div>
+        <button class="btn btn-ghost" style="margin-top:32px;" onclick="closeLevelSelect()">← Back</button>
+    </div>
+
+    <!-- ─── Scripts ─── -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="three-game-renderer.js?v=6"></script>
+    <script src="game.js?v=17"></script>
+</body>
+</html>

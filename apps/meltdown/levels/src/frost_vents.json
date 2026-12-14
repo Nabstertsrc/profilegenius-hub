@@ -1,0 +1,349 @@
+{
+ "name": "FROST VENTS",
+ "len": 6500,
+ "theme": {
+  "bg1": "#050d14",
+  "bg2": "#0d2733",
+  "accent": "#44ccff"
+ },
+ "platforms": [
+  {
+   "x": 50,
+   "y": 350,
+   "w": 900,
+   "h": 250,
+   "type": "static"
+  },
+  {
+   "x": 1000.0,
+   "y": 300.0,
+   "w": 270.0,
+   "h": 300.0,
+   "type": "static",
+   "startX": 1000.0,
+   "startY": 300.0,
+   "range": 124,
+   "speed": 0.0028,
+   "state": "idle",
+   "timer": 0
+  },
+  {
+   "x": 1420.0,
+   "y": 300.0,
+   "w": 300.0,
+   "h": 300.0,
+   "type": "fragile",
+   "startX": 1420.0,
+   "startY": 300.0,
+   "range": 125,
+   "speed": 0.0027,
+   "state": "idle",
+   "timer": 0
+  },
+  {
+   "x": 1960.0,
+   "y": 360.0,
+   "w": 270.0,
+   "h": 240.0,
+   "type": "static",
+   "startX": 1960.0,
+   "startY": 360.0,
+   "range": 130,
+   "speed": 0.0024,
+   "state": "idle",
+   "timer": 0
+  },
+  {
+   "x": 2440.0,
+   "y": 300.0,
+   "w": 220.0,
+   "h": 300.0,
+   "type": "movingH",
+   "startX": 2440.0,
+   "startY": 300.0,
+   "range": 105,
+   "speed": 0.0039,
+   "state": "idle",
+   "timer": 0
+  },
+  {
+   "x": 2810.0,
+   "y": 330.0,
+   "w": 240.0,
+   "h": 270.0,
+   "type": "conveyor",
+   "startX": 2810.0,
+   "startY": 330.0,
+   "range": 85,
+   "speed": 0.0034,
+   "state": "idle",
+   "timer": 0
+  },
+  {
+   "x": 3260.0,
+   "y": 300.0,
+   "w": 240.0,
+   "h": 300.0,
+   "type": "conveyor",
+   "startX": 3260.0,
+   "startY": 300.0,
+   "range": 123,
+   "speed": 0.0028,
+   "state": "idle",
+   "timer": 0
+  },
+  {
+   "x": 3740.0,
+   "y": 300.0,
+   "w": 220.0,
+   "h": 300.0,
+   "type": "static",
+   "startX": 3740.0,
+   "startY": 300.0,
+   "range": 118,
+   "speed": 0.003,
+   "state": "idle",
+   "timer": 0
+  },
+  {
+   "x": 4170.0,
+   "y": 300.0,
+   "w": 240.0,
+   "h": 300.0,
+   "type": "movingH",
+   "startX": 4170.0,
+   "startY": 300.0,
+   "range": 71,
+   "speed": 0.0029,
+   "state": "idle",
+   "timer": 0
+  },
+  {
+   "x": 4620.0,
+   "y": 400.0,
+   "w": 240.0,
+   "h": 200.0,
+   "type": "movingH",
+   "startX": 4620.0,
+   "startY": 400.0,
+   "range": 140,
+   "speed": 0.0021,
+   "state": "idle",
+   "timer": 0
+  },
+  {
+   "x": 5070.0,
+   "y": 360.0,
+   "w": 240.0,
+   "h": 240.0,
+   "type": "static",
+   "startX": 5070.0,
+   "startY": 360.0,
+   "range": 139,
+   "speed": 0.0022,
+   "state": "idle",
+   "timer": 0
+  },
+  {
+   "x": 5460.0,
+   "y": 400.0,
+   "w": 220.0,
+   "h": 200.0,
+   "type": "conveyor",
+   "startX": 5460.0,
+   "startY": 400.0,
+   "range": 73,
+   "speed": 0.0023,
+   "state": "idle",
+   "timer": 0
+  },
+  {
+   "x": 6050,
+   "y": 380,
+   "w": 450,
+   "h": 220,
+   "type": "static"
+  }
+ ],
+ "traps": [
+  {
+   "type": "spring",
+   "x": 1115.0,
+   "y": 290.0,
+   "w": 40,
+   "h": 10
+  },
+  {
+   "type": "spring",
+   "x": 2075.0,
+   "y": 350.0,
+   "w": 40,
+   "h": 10
+  },
+  {
+   "type": "patrol",
+   "x": 3380.0,
+   "y": 250.0,
+   "startX": 3300.0,
+   "endX": 3460.0,
+   "dir": 1,
+   "state": "patrol",
+   "timer": 0
+  },
+  {
+   "type": "saw",
+   "x": 3850.0,
+   "y": 264.0,
+   "r": 25,
+   "startX": 3850.0,
+   "range": 105,
+   "speed": 0.0041
+  },
+  {
+   "type": "drone",
+   "x": 3850.0,
+   "y": 110.0,
+   "w": 30,
+   "h": 30,
+   "speed": 1.2
+  },
+  {
+   "type": "sentry",
+   "x": 4740.0,
+   "y": 366.0,
+   "angle": 0,
+   "fireTimer": 0,
+   "state": "idle"
+  }
+ ],
+ "gems": [
+  {
+   "x": 1105.0,
+   "y": 250.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 1135.0,
+   "y": 242.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 1165.0,
+   "y": 234.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 1540.0,
+   "y": 250.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 1570.0,
+   "y": 242.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 1600.0,
+   "y": 234.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 2065.0,
+   "y": 310.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 2095.0,
+   "y": 302.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 2125.0,
+   "y": 294.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 2550.0,
+   "y": 245.0,
+   "collected": false,
+   "type": "magnet"
+  },
+  {
+   "x": 3380.0,
+   "y": 245.0,
+   "collected": false,
+   "type": "magnet"
+  },
+  {
+   "x": 3820.0,
+   "y": 250.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 3850.0,
+   "y": 242.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 3880.0,
+   "y": 234.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 4260.0,
+   "y": 250.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 4290.0,
+   "y": 242.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 4320.0,
+   "y": 234.0,
+   "collected": false,
+   "type": "gem"
+  },
+  {
+   "x": 4710.0,
+   "y": 345.0,
+   "collected": false,
+   "type": "shield"
+  },
+  {
+   "x": 5570.0,
+   "y": 345.0,
+   "collected": false,
+   "type": "magnet"
+  }
+ ],
+ "checkpoints": [
+  {
+   "x": 2095.0,
+   "y": 300.0,
+   "active": false
+  },
+  {
+   "x": 3850.0,
+   "y": 240.0,
+   "active": false
+  }
+ ],
+ "zones": [],
+ "projectiles": []
+}
