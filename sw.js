@@ -1,5 +1,5 @@
 /* Profile Genius shell — offline-capable landing page. */
-const CACHE = 'pg-shell-v6';
+const CACHE = 'pg-shell-v7';
 const SHELL = ['/', '/index.html', '/site.css', '/site.js', '/manifest.webmanifest', '/icons/profile-genius.png', '/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
@@ -40,11 +40,15 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.pathname.startsWith('/icons/') || /\.(css|js|png|svg|ico|webmanifest)$/i.test(url.pathname)) {
+    // Fresh first, cached copy as the offline fallback.
     event.respondWith(
-      caches.match(request).then((hit) => hit || fetch(request).then((res) => {
-        if (res && res.ok) caches.open(CACHE).then((c) => c.put(request, res.clone()));
+      fetch(request).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(request, copy)).catch(() => {});
+        }
         return res;
-      }))
+      }).catch(() => caches.match(request))
     );
   }
 });
