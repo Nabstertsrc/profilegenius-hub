@@ -14,8 +14,8 @@ if (stage && canvas) {
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.0;
+    renderer.toneMapping = THREE.NeutralToneMapping || THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.95;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
@@ -25,11 +25,11 @@ if (stage && canvas) {
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
     // Accent lights to echo the Blender studio setup
-    scene.add(new THREE.DirectionalLight(0xfff7ea, 1.1).translateX(3).translateY(4).translateZ(6));
-    const limeLight = new THREE.PointLight(0x00d26a, 26, 22);
+    scene.add(new THREE.DirectionalLight(0xfff7ea, 0.65).translateX(3).translateY(4).translateZ(6));
+    const limeLight = new THREE.PointLight(0x00d26a, 12, 22);
     limeLight.position.set(3.6, -1.6, 3.0);
     scene.add(limeLight);
-    const orangeLight = new THREE.PointLight(0xff5a1f, 16, 16);
+    const orangeLight = new THREE.PointLight(0xff5a1f, 7, 16);
     orangeLight.position.set(-3.6, -2.0, 2.4);
     scene.add(orangeLight);
 
@@ -95,7 +95,7 @@ if (stage && canvas) {
       const size = box.getSize(new THREE.Vector3());
       const center = box.getCenter(new THREE.Vector3());
       const maxDim = Math.max(size.x, size.y);
-      const fit = 4.7 / maxDim;
+      const fit = 5.05 / maxDim;
       aligned.position.sub(center);
       const inner = new THREE.Group();
       inner.add(aligned);
