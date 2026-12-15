@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/site.css?v=4" />
+  <link rel="stylesheet" href="/site.css?v=5" />
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -68,7 +68,10 @@
         </div>
       </div>
     </div>
-    <canvas id="hero3d" class="hero-3d" aria-hidden="true"></canvas>
+    <div class="hero-3d-stage">
+      <img class="hero-3d-poster" src="/models/hero-pg-poster.webp" alt="" width="2048" height="2048" aria-hidden="true" />
+      <canvas id="hero3d" class="hero-3d" aria-hidden="true"></canvas>
+    </div>
   </section>
 
   <div class="stats">
@@ -438,7 +441,7 @@
   </div>
   <iframe id="engineFrame" title="App engine" allow="fullscreen; clipboard-write; autoplay; gamepad; microphone; camera; xr-spatial-tracking"></iframe>
 </div>
-<script src="/site.js?v=4" defer></script>
-<script type="module" src="/hero3d.js?v=2"></script>
+<script src="/site.js?v=5" defer></script>
+<script type="module" src="/hero3d.js?v=3"></script>
 </body>
 </html>
