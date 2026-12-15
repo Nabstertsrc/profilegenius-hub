@@ -15,7 +15,7 @@ if (canvas) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    camera.position.set(0, 0.15, 8.4);
+    camera.position.set(0, 0.1, 9.4);
 
     // Studio reflections
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -31,6 +31,7 @@ if (canvas) {
     scene.add(orangeLight);
 
     const root = new THREE.Group();
+    root.scale.setScalar(0.88);
     scene.add(root);
 
     // Main graphite sculpture
@@ -70,15 +71,6 @@ if (canvas) {
     const ringB = new THREE.Mesh(new THREE.TorusGeometry(2.62, 0.006, 8, 200), ringMatB);
     ringB.rotation.set(Math.PI / 1.75, -0.4, 0.5);
     root.add(ringA, ringB);
-
-    // Subtle ground shadow plane (soft radial)
-    const shadowGeo = new THREE.CircleGeometry(2.9, 64);
-    const shadowMat = new THREE.MeshBasicMaterial({ color: 0x111110, transparent: true, opacity: 0.07, depthWrite: false });
-    const shadow = new THREE.Mesh(shadowGeo, shadowMat);
-    shadow.rotation.x = -Math.PI / 2;
-    shadow.position.y = -2.15;
-    shadow.scale.set(1, 1, 1);
-    scene.add(shadow);
 
     // Sizing
     const resize = () => {
