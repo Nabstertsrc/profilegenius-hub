@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Profile Genius — Apps & Games by Nabster Tsr</title>
-  <meta name="description" content="Profile Genius is the home of apps and games built in South Africa: Queue Marshal, Study Buddy, Teacher's Pet AI, Ubuntu Academic, MELTDOWN and more. Open a web app or get it on Google Play." />
+  <title>Profile Genius — Apps, Games &amp; Open Source by Nabster Tsr</title>
+  <meta name="description" content="Portfolio of apps and games built in South Africa by Nabster Tsr — Queue Marshal, Study Buddy, Teacher's Pet AI, Desktop Control, MELTDOWN and more. Download Android APKs, Windows builds and open web apps." />
   <link rel="canonical" href="https://profilegenius.fun/" />
   <meta name="theme-color" content="#070A08" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -16,163 +16,605 @@
   <meta name="apple-mobile-web-app-title" content="Profile Genius" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Profile Genius" />
-  <meta property="og:title" content="Profile Genius — Apps & Games by Nabster Tsr" />
-  <meta property="og:description" content="Apps and games built in South Africa. Open a web app or get it on Google Play." />
+  <meta property="og:title" content="Profile Genius — Apps, Games &amp; Open Source by Nabster Tsr" />
+  <meta property="og:description" content="Portfolio of apps and games built in South Africa by Nabster Tsr — Queue Marshal, Study Buddy, Teacher's Pet AI, Desktop Control, MELTDOWN and more. Download Android APKs, Windows builds and open web apps." />
   <meta property="og:url" content="https://profilegenius.fun/" />
   <meta property="og:image" content="https://profilegenius.fun/icons/profile-genius.png" />
-  <style>
-    :root { color-scheme: dark; --lime:#00D26A; --ink:#070A08; --card:#0C1711; --line:#16241C; --text:#E8F7EF; --muted:#9DB8A8; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin:0; background: var(--ink); color: var(--text);
-      font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; line-height:1.55;
-      -webkit-font-smoothing: antialiased; }
-    a { color: inherit; }
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
-    header { position: sticky; top:0; z-index: 40; background: rgba(7,10,8,.82); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
-    .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; height:64px; }
-    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; min-width:0; }
-    .brand img { width:36px; height:36px; border-radius:10px; }
-    .brand b { font-size:18px; letter-spacing:-.02em; white-space:nowrap; }
-    .brand span { color: var(--muted); font-size:12px; white-space:nowrap; }
-    .navlinks { display:flex; gap:18px; font-size:14px; color:var(--muted); }
-    .navlinks a { text-decoration:none; }
-    .navlinks a:hover { color:var(--lime); }
-    .install { border:1px solid var(--line); background:transparent; color:var(--text); border-radius:10px;
-      padding:9px 14px; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap; }
-    .install:hover { border-color:var(--lime); color:var(--lime); }
-    .install.primary { background:var(--lime); color:#06240F; border-color:var(--lime); }
-    .hero { padding: 56px 0 28px; }
-    .pill { display:inline-flex; align-items:center; gap:8px; border:1px solid #1E3A2A; color:var(--muted);
-      border-radius:999px; padding:5px 12px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
-    .dot { width:7px; height:7px; border-radius:50%; background:var(--lime); }
-    h1 { font-size: clamp(34px, 6vw, 62px); line-height:1.03; letter-spacing:-.04em; margin:16px 0 12px; }
-    h1 em { color: var(--lime); font-style:normal; }
-    .hero p { color:var(--muted); font-size: clamp(15px, 2vw, 18px); max-width: 680px; margin:0 0 22px; }
-    .stats { display:flex; gap:26px; flex-wrap:wrap; margin-top:18px; }
-    .stat b { display:block; font-size:22px; letter-spacing:-.02em; }
-    .stat span { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
-    .toolbar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin: 26px 0 18px; }
-    .tabs { display:flex; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px; }
-    .tab { border:0; background:transparent; color:var(--muted); font-weight:700; font-size:13px; padding:8px 16px;
-      border-radius:9px; cursor:pointer; }
-    .tab.active { background:var(--lime); color:#06240F; }
-    .search { flex:1; min-width:200px; display:flex; align-items:center; gap:8px; background:var(--card);
-      border:1px solid var(--line); border-radius:12px; padding:0 12px; height:42px; }
-    .search input { flex:1; background:transparent; border:0; color:var(--text); font-size:14px; outline:none; }
-    .search svg { opacity:.5; }
-    .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); padding-bottom:52px; }
-    .card { background: var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; display:flex;
-      flex-direction:column; gap:12px; transition: border-color .15s ease, transform .15s ease; }
-    .card:hover { border-color:#24402F; transform: translateY(-2px); }
-    .top { display:flex; gap:12px; align-items:flex-start; }
-    .icon { width:56px; height:56px; border-radius:14px; object-fit:cover; background:#0A110C; flex:0 0 auto; }
-    .name { font-size:16px; font-weight:800; letter-spacing:-.01em; margin:0; }
-    .tag { color:var(--muted); font-size:13px; margin:2px 0 0; }
-    .badges { display:flex; gap:6px; flex-wrap:wrap; }
-    .badge { font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:#9DB8A8;
-      border:1px solid #1E3A2A; border-radius:999px; padding:2px 8px; }
-    .badge.live { color:var(--lime); border-color:#1E3A2A; background:rgba(0,210,106,.06); }
-    .actions { margin-top:auto; display:flex; gap:8px; flex-wrap:wrap; }
-    .btn { flex:1; min-width:110px; text-align:center; text-decoration:none; font-weight:800; font-size:13px;
-      padding:10px 12px; border-radius:11px; border:1px solid var(--line); color:var(--text); background:transparent; cursor:pointer; }
-    .btn:hover { border-color:var(--lime); color:var(--lime); }
-    .btn.solid { background:var(--lime); color:#06240F; border-color:var(--lime); }
-    .btn.soon { opacity:.45; cursor:not-allowed; }
-    .btn.soon:hover { border-color:var(--line); color:var(--text); }
-    .note { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--lime);
-      border-radius:0 12px 12px 0; padding:14px 16px; color:var(--muted); font-size:14px; margin: 0 0 40px; }
-    footer { border-top:1px solid var(--line); padding: 28px 0 46px; color:#7E9C8B; font-size:13px; }
-    footer .row { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-    footer a { color:#9DB8A8; text-decoration:none; margin-right:16px; }
-    footer a:hover { color:var(--lime); }
-    .installbar { position:fixed; left:0; right:0; bottom:0; z-index:60; padding: 10px 14px calc(env(safe-area-inset-bottom,0px) + 12px);
-      display:none; }
-    .installbar.show { display:block; }
-    .installbar .inner { max-width: 560px; margin:0 auto; background:#0C1711F2; border:1px solid #1E3A2A; border-radius:16px;
-      padding:12px 14px; display:flex; align-items:center; gap:12px; backdrop-filter: blur(10px); }
-    .installbar img { width:38px; height:38px; border-radius:10px; }
-    .installbar p { margin:0; font-size:12px; color:var(--muted); }
-    .installbar b { font-size:13px; color:var(--text); display:block; }
-    .installbar button { border:0; background:var(--lime); color:#06240F; font-weight:800; font-size:12px; padding:9px 12px;
-      border-radius:10px; cursor:pointer; white-space:nowrap; }
-    .engine { position:fixed; inset:0; z-index:200; background:#050806; display:none; flex-direction:column;
-      padding-top: env(safe-area-inset-top, 0px); }
-    .engine.show { display:flex; }
-    .engine-bar { display:flex; align-items:center; gap:10px; padding:10px 14px; background:#0C1711;
-      border-bottom:1px solid var(--line); }
-    .engine-bar b { flex:1; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .engine-bar a { color:var(--lime); font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; }
-    .engine-bar button { border:1px solid var(--line); background:transparent; color:var(--text); width:32px; height:32px;
-      border-radius:8px; cursor:pointer; font-size:14px; }
-    .engine iframe { flex:1; width:100%; border:0; background:#000; }
-    @media (max-width: 640px) {
-      .navlinks { display:none; }
-      .brand span { display:none; }
-      .hero { padding-top: 36px; }
-    }
-  </style>
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/site.css" />
+  
 </head>
 <body>
-<header>
+<div id="scrollbar"></div>
+<header class="site">
   <div class="wrap bar">
     <a class="brand" href="/">
       <img src="/icons/profile-genius.png" alt="Profile Genius" />
-      <div><b>Profile Genius</b><br /><span>Apps &amp; games by Nabster Tsr</span></div>
+      <div><b>Profile Genius</b><span>Apps &amp; games by Nabster Tsr</span></div>
     </a>
-    <nav class="navlinks">
-      <a href="#apps">Apps</a>
-      <a href="#games">Games</a>
-      <a href="https://queuemarshal.co.za" target="_blank" rel="noopener">Queue Marshal</a>
+    <nav class="nav">
+      <a href="/#apps">Apps</a>
+      <a href="/#apps">Games</a>
+      <a href="/#repos" class="hide-sm">GitHub</a>
+      <a href="https://queuemarshal.co.za" target="_blank" rel="noopener" class="hide-sm">Queue Marshal</a>
     </nav>
-    <button id="installTop" class="install primary" hidden>Install app</button>
+    <button id="installTop" class="btn solid sm" hidden>Install app</button>
   </div>
 </header>
-
-<main class="wrap">
+<main>
   <section class="hero">
-    <span class="pill"><span class="dot"></span> Made in South Africa</span>
-    <h1>Good software.<br /><em>Made here.</em></h1>
-    <p>Profile Genius is the home of apps and games built by Nabster Tsr — from a queue-skipping marketplace to AI study tools and arcade games. Open a web app right here, or get it on Google Play.</p>
-    <div class="stats">
-      <div class="stat"><b id="statTotal">11</b><span>Products</span></div>
-      <div class="stat"><b id="statLive">5</b><span>On Google Play</span></div>
-      <div class="stat"><b id="statWeb">3</b><span>Web apps</span></div>
-      <div class="stat"><b>ZA</b><span>Built in South Africa</span></div>
+    <div class="orb a"></div>
+    <div class="orb b"></div>
+    <div class="wrap">
+      <span class="pill"><span class="dot"></span> Made in South Africa</span>
+      <h1 class="hero-title reveal">Good software.<br /><span class="grad-text">Made here.</span></h1>
+      <p class="lead reveal" data-delay="1">The portfolio of <b style="color:var(--text)">Nabster Tsr</b> — everyday apps, AI study tools and arcade games built for South Africa. Open a web app, grab the Android APK or download the Windows build.</p>
+      <div class="hero-cta reveal" data-delay="2">
+        <a class="btn solid" href="#apps">Explore apps &amp; games</a>
+        <a class="btn" href="#repos">Browse GitHub repos</a>
+      </div>
+      <div class="stats">
+        <div class="stat reveal" data-delay="1"><b data-count="15">0</b><span>Products</span></div>
+        <div class="stat reveal" data-delay="2"><b data-count="7">0</b><span>On Google Play</span></div>
+        <div class="stat reveal" data-delay="3"><b data-count="9">0</b><span>Web apps</span></div>
+        <div class="stat reveal" data-delay="4"><b data-count="50">0</b><span>GitHub repos</span></div>
+      </div>
     </div>
   </section>
 
-  <div class="toolbar">
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-filter="all" role="tab">All</button>
-      <button class="tab" data-filter="app" role="tab">Apps</button>
-      <button class="tab" data-filter="game" role="tab">Games</button>
+  <section id="apps">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="kicker">The lineup</span><h2>Apps &amp; games</h2><p>Every product has its own page with screenshots-in-words, features and download links for Android, Windows and the web.</p></div>
+      </div>
+      <div class="toolbar reveal">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-filter="all" role="tab">All</button>
+          <button class="tab" data-filter="app" role="tab">Apps</button>
+          <button class="tab" data-filter="game" role="tab">Games</button>
+        </div>
+        <label class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search apps and games" aria-label="Search apps and games" />
+        </label>
+      </div>
+      <div class="grid" id="apps-grid"><article class="card reveal" data-type="app" data-name="queue marshal skip the queue. any micro-gig, done today. hire a verified local marshal for queues, errands, car wash, shoe cleaning and bins." data-delay="0">
+    <a class="card-link" href="/app-queue-marshal.html" aria-label="Queue Marshal details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/queue-marshal.png" alt="Queue Marshal icon" width="56" height="56" loading="lazy" />
+      <div><h3>Queue Marshal</h3><p class="tag">Skip the queue. Any micro-gig, done today.</p></div>
     </div>
-    <label class="search">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search apps and games" aria-label="Search apps and games" />
-    </label>
-  </div>
+    <p class="desc">Hire a verified local Marshal for queues, errands, car wash, shoe cleaning and bins.</p>
+    <div class="badges"><span class="badge">App</span><span class="badge live">Web</span><span class="badge live">Android APK</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-queue-marshal.html">Details</a><a class="btn sm" href="https://queuemarshal.co.za" target="_blank" rel="noopener">Visit</a></div>
+  </article>
+<article class="card reveal" data-type="app" data-name="desktop control your pc, in your pocket. self-hosted remote desktop — control your windows pc from your phone browser." data-delay="1">
+    <a class="card-link" href="/app-desktop-control.html" aria-label="Desktop Control details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/desktop-control.svg" alt="Desktop Control icon" width="56" height="56" loading="lazy" />
+      <div><h3>Desktop Control</h3><p class="tag">Your PC, in your pocket.</p></div>
+    </div>
+    <p class="desc">Self-hosted remote desktop — control your Windows PC from your phone browser.</p>
+    <div class="badges"><span class="badge">App</span><span class="badge live">Web</span><span class="badge live">Windows</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-desktop-control.html">Details</a><a class="btn sm" href="https://desktop-contr-app.netlify.app" target="_blank" rel="noopener">Visit</a></div>
+  </article>
+<article class="card reveal" data-type="app" data-name="study buddy ai homework help that teaches the method. step-by-step homework help for students and parents — not just the answer." data-delay="2">
+    <a class="card-link" href="/app-study-buddy.html" aria-label="Study Buddy details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/study-buddy.png" alt="Study Buddy icon" width="56" height="56" loading="lazy" />
+      <div><h3>Study Buddy</h3><p class="tag">AI homework help that teaches the method.</p></div>
+    </div>
+    <p class="desc">Step-by-step homework help for students and parents — not just the answer.</p>
+    <div class="badges"><span class="badge">App</span><span class="badge live">Web</span><span class="badge live">Google Play</span><span class="badge live">Android APK</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-study-buddy.html">Details</a><button class="btn sm" data-app="/apps/study-buddy/" data-title="Study Buddy">Open here</button></div>
+  </article>
+<article class="card reveal" data-type="app" data-name="teacher's pet ai planning and classroom help for teachers. lesson plans, assessments and admin support for south african teachers." data-delay="3">
+    <a class="card-link" href="/app-teachers-pet.html" aria-label="Teacher's Pet AI details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/teachers-pet.png" alt="Teacher's Pet AI icon" width="56" height="56" loading="lazy" />
+      <div><h3>Teacher's Pet AI</h3><p class="tag">Planning and classroom help for teachers.</p></div>
+    </div>
+    <p class="desc">Lesson plans, assessments and admin support for South African teachers.</p>
+    <div class="badges"><span class="badge">App</span><span class="badge live">Web</span><span class="badge live">Google Play</span><span class="badge live">Android APK</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-teachers-pet.html">Details</a><button class="btn sm" data-app="/apps/teachers-pet/" data-title="Teacher's Pet AI">Open here</button></div>
+  </article>
+<article class="card reveal" data-type="app" data-name="ubuntu academic academic support for south african students. study assistance and academic tools for students across south africa." data-delay="0">
+    <a class="card-link" href="/app-ubuntu-academic.html" aria-label="Ubuntu Academic details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/ubuntu-academic.png" alt="Ubuntu Academic icon" width="56" height="56" loading="lazy" />
+      <div><h3>Ubuntu Academic</h3><p class="tag">Academic support for South African students.</p></div>
+    </div>
+    <p class="desc">Study assistance and academic tools for students across South Africa.</p>
+    <div class="badges"><span class="badge">App</span><span class="badge live">Google Play</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-ubuntu-academic.html">Details</a><a class="btn sm" href="https://play.google.com/store/apps/details?id=com.nabstertsr.eduassistsouthafrica" target="_blank" rel="noopener">Google Play</a></div>
+  </article>
+<article class="card reveal" data-type="app" data-name="sagrac south african admin, simplified. a companion for everyday south african admin." data-delay="1">
+    <a class="card-link" href="/app-sagrac.html" aria-label="SAGRAC details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/sagrac.png" alt="SAGRAC icon" width="56" height="56" loading="lazy" />
+      <div><h3>SAGRAC</h3><p class="tag">South African admin, simplified.</p></div>
+    </div>
+    <p class="desc">A companion for everyday South African admin.</p>
+    <div class="badges"><span class="badge">App</span><span class="badge warn">In testing</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-sagrac.html">Details</a></div>
+  </article>
+<article class="card reveal" data-type="app" data-name="gov job government vacancies in one place. find public-sector job openings without hunting through a dozen sites." data-delay="2">
+    <a class="card-link" href="/app-gov-job.html" aria-label="Gov Job details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/gov-job.png" alt="Gov Job icon" width="56" height="56" loading="lazy" />
+      <div><h3>Gov Job</h3><p class="tag">Government vacancies in one place.</p></div>
+    </div>
+    <p class="desc">Find public-sector job openings without hunting through a dozen sites.</p>
+    <div class="badges"><span class="badge">App</span><span class="badge warn">In testing</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-gov-job.html">Details</a></div>
+  </article>
+<article class="card reveal" data-type="app" data-name="medi book healthcare appointments, simplified. book and manage clinic and healthcare appointments." data-delay="3">
+    <a class="card-link" href="/app-medi-book.html" aria-label="Medi Book details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/medi-book.png" alt="Medi Book icon" width="56" height="56" loading="lazy" />
+      <div><h3>Medi Book</h3><p class="tag">Healthcare appointments, simplified.</p></div>
+    </div>
+    <p class="desc">Book and manage clinic and healthcare appointments.</p>
+    <div class="badges"><span class="badge">App</span><span class="badge warn">In testing</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-medi-book.html">Details</a></div>
+  </article>
+<article class="card reveal" data-type="game" data-name="meltdown: lava runner outrun the lava. a fast three.js arcade runner — dodge, jump and survive the meltdown." data-delay="0">
+    <a class="card-link" href="/app-meltdown.html" aria-label="MELTDOWN: Lava Runner details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/meltdown.png" alt="MELTDOWN: Lava Runner icon" width="56" height="56" loading="lazy" />
+      <div><h3>MELTDOWN: Lava Runner</h3><p class="tag">Outrun the lava.</p></div>
+    </div>
+    <p class="desc">A fast Three.js arcade runner — dodge, jump and survive the meltdown.</p>
+    <div class="badges"><span class="badge">Game</span><span class="badge live">Web</span><span class="badge live">Google Play</span><span class="badge live">Android APK</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-meltdown.html">Details</a><button class="btn sm" data-app="/apps/meltdown/" data-title="MELTDOWN: Lava Runner">Play here</button></div>
+  </article>
+<article class="card reveal" data-type="game" data-name="neon dash neon arcade runner. dash through a neon world at full speed." data-delay="1">
+    <a class="card-link" href="/app-neon-dash.html" aria-label="Neon Dash details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/neon-dash.png" alt="Neon Dash icon" width="56" height="56" loading="lazy" />
+      <div><h3>Neon Dash</h3><p class="tag">Neon arcade runner.</p></div>
+    </div>
+    <p class="desc">Dash through a neon world at full speed.</p>
+    <div class="badges"><span class="badge">Game</span><span class="badge live">Google Play</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-neon-dash.html">Details</a><a class="btn sm" href="https://play.google.com/store/apps/details?id=com.trae.gdunity" target="_blank" rel="noopener">Google Play</a></div>
+  </article>
+<article class="card reveal" data-type="game" data-name="fluffy jump jump, dodge, repeat. a colourful platform jumper with characters, power-ups and levels." data-delay="2">
+    <a class="card-link" href="/app-fluffy-jump.html" aria-label="Fluffy Jump details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/fluffy-jump.png" alt="Fluffy Jump icon" width="56" height="56" loading="lazy" />
+      <div><h3>Fluffy Jump</h3><p class="tag">Jump, dodge, repeat.</p></div>
+    </div>
+    <p class="desc">A colourful platform jumper with characters, power-ups and levels.</p>
+    <div class="badges"><span class="badge">Game</span><span class="badge live">Web</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-fluffy-jump.html">Details</a><button class="btn sm" data-app="/apps/fluffy-jump/" data-title="Fluffy Jump">Play here</button></div>
+  </article>
+<article class="card reveal" data-type="game" data-name="bounce 3d 50 levels of bounce. bounce through 50 hand-built 3d levels." data-delay="3">
+    <a class="card-link" href="/app-bounce-3d.html" aria-label="Bounce 3D details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/bounce-3d.png" alt="Bounce 3D icon" width="56" height="56" loading="lazy" />
+      <div><h3>Bounce 3D</h3><p class="tag">50 levels of bounce.</p></div>
+    </div>
+    <p class="desc">Bounce through 50 hand-built 3D levels.</p>
+    <div class="badges"><span class="badge">Game</span><span class="badge live">Google Play</span><span class="badge live">Android APK</span><span class="badge warn">Android</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-bounce-3d.html">Details</a><a class="btn sm" href="https://play.google.com/store/apps/details?id=com.bounce3d.skygardens" target="_blank" rel="noopener">Google Play</a></div>
+  </article>
+<article class="card reveal" data-type="game" data-name="neon snake trivia-powered neon snake. a futuristic snake game with trivia, skins and neon effects." data-delay="0">
+    <a class="card-link" href="/app-neon-snake.html" aria-label="Neon Snake details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/neon-snake.png" alt="Neon Snake icon" width="56" height="56" loading="lazy" />
+      <div><h3>Neon Snake</h3><p class="tag">Trivia-powered neon snake.</p></div>
+    </div>
+    <p class="desc">A futuristic snake game with trivia, skins and neon effects.</p>
+    <div class="badges"><span class="badge">Game</span><span class="badge live">Web</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-neon-snake.html">Details</a><button class="btn sm" data-app="/apps/neon-snake/" data-title="Neon Snake">Play here</button></div>
+  </article>
+<article class="card reveal" data-type="game" data-name="word quest gamified grammar adventure. master grammar through an immersive board-game journey." data-delay="1">
+    <a class="card-link" href="/app-word-quest.html" aria-label="Word Quest details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/word-quest.png" alt="Word Quest icon" width="56" height="56" loading="lazy" />
+      <div><h3>Word Quest</h3><p class="tag">Gamified grammar adventure.</p></div>
+    </div>
+    <p class="desc">Master grammar through an immersive board-game journey.</p>
+    <div class="badges"><span class="badge">Game</span><span class="badge live">Web</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-word-quest.html">Details</a><button class="btn sm" data-app="/apps/word-quest/" data-title="Word Quest">Play here</button></div>
+  </article>
+<article class="card reveal" data-type="app" data-name="acadamate academic management &amp; ai lab. ocr document scanning, assignment analysis, pdf tools and a study lab." data-delay="2">
+    <a class="card-link" href="/app-acadamate.html" aria-label="Acadamate details"></a>
+    <div class="top">
+      <img class="icon" src="/icons/acadamate.png" alt="Acadamate icon" width="56" height="56" loading="lazy" />
+      <div><h3>Acadamate</h3><p class="tag">Academic management &amp; AI lab.</p></div>
+    </div>
+    <p class="desc">OCR document scanning, assignment analysis, PDF tools and a study lab.</p>
+    <div class="badges"><span class="badge">App</span><span class="badge live">Web</span></div>
+    <div class="actions"><a class="btn sm solid" href="/app-acadamate.html">Details</a><button class="btn sm" data-app="/apps/acadamate/" data-title="Acadamate">Open here</button></div>
+  </article></div>
+    </div>
+  </section>
 
-  <div id="apps" class="grid" aria-live="polite"></div>
+  <section id="repos" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="kicker">Open source &amp; builds</span><h2>GitHub repositories</h2><p>All 50 repositories from <a href="https://github.com/Nabstertsrc" target="_blank" rel="noopener" style="color:var(--lime)">github.com/Nabstertsrc</a> — 10 public, 40 private.</p></div>
+        <a class="btn sm" href="https://github.com/Nabstertsrc" target="_blank" rel="noopener">Open GitHub</a>
+      </div>
+      <div class="repo-grid"><a class="repo reveal" href="https://github.com/Nabstertsrc/profilegenius-hub" target="_blank" rel="noopener"><b>profilegenius-hub</b>
+    <p>Profile Genius — apps and games by Nabster Tsr</p>
+    <div class="meta-row">
+      <span class="lang">HTML</span>
+      <span>2026-12-15</span>
+      <span>Public</span>
+    </div></a>
+<a class="repo reveal" href="https://github.com/Nabstertsrc/desktop-contr" target="_blank" rel="noopener"><b>desktop-contr</b>
+    <p>No description</p>
+    <div class="meta-row">
+      <span class="lang">TypeScript</span>
+      <span>2026-12-14</span>
+      <span>Public</span>
+    </div></a>
+<a class="repo reveal" href="https://github.com/Nabstertsrc/Queue-Marshal-" target="_blank" rel="noopener"><b>Queue-Marshal-</b>
+    <p>Fnb Heckathon</p>
+    <div class="meta-row">
+      <span class="lang">TypeScript</span>
+      <span>2026-12-13</span>
+      <span>Public</span>
+    </div></a>
+<a class="repo reveal" href="https://github.com/Nabstertsrc/study-BUDDy" target="_blank" rel="noopener"><b>study-BUDDy</b>
+    <p>No description</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-12-13</span>
+      <span>Public</span>
+    </div></a>
+<a class="repo reveal" href="https://github.com/Nabstertsrc/teachers-pet" target="_blank" rel="noopener"><b>teachers-pet</b>
+    <p>No description</p>
+    <div class="meta-row">
+      <span class="lang">HTML</span>
+      <span>2026-12-13</span>
+      <span>Public</span>
+    </div></a>
+<a class="repo reveal" href="https://github.com/Nabstertsrc/queue-marshal-legal" target="_blank" rel="noopener"><b>queue-marshal-legal</b>
+    <p>Queue Marshal privacy policy and legal pages</p>
+    <div class="meta-row">
+      <span class="lang">HTML</span>
+      <span>2026-12-09</span>
+      <span>Public</span>
+    </div></a>
+<a class="repo reveal" href="https://github.com/Nabstertsrc/sagrac-legal" target="_blank" rel="noopener"><b>sagrac-legal</b>
+    <p>No description</p>
+    <div class="meta-row">
+      <span class="lang">HTML</span>
+      <span>2026-12-03</span>
+      <span>Public</span>
+    </div></a>
+<a class="repo reveal" href="https://github.com/Nabstertsrc/mARK" target="_blank" rel="noopener"><b>mARK</b>
+    <p>No description</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-12-01</span>
+      <span>Public</span>
+    </div></a>
+<a class="repo reveal" href="https://github.com/Nabstertsrc/MELTDOWN" target="_blank" rel="noopener"><b>MELTDOWN</b>
+    <p>No description</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-12-01</span>
+      <span>Public</span>
+    </div></a>
+<a class="repo reveal" href="https://github.com/Nabstertsrc/STUDENT-BUDDY" target="_blank" rel="noopener"><b>STUDENT-BUDDY</b>
+    <p>No description</p>
+    <div class="meta-row">
+      
+      <span>2026-02-25</span>
+      <span>Public</span>
+    </div></a>
+<div class="repo private reveal"><b>queue-marshal-signing</b>
+    <p>Queue Marshal Android upload key (private)</p>
+    <div class="meta-row">
+      
+      <span>2026-12-08</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>rork-queue-marshal-app</b>
+    <p>Created by Rork</p>
+    <div class="meta-row">
+      <span class="lang">TypeScript</span>
+      <span>2026-12-08</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>ai-bot</b>
+    <p>AI bot project</p>
+    <div class="meta-row">
+      <span class="lang">MQL5</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>ai-robot</b>
+    <p>MQL5 expert advisor - FVG Pennant</p>
+    <div class="meta-row">
+      <span class="lang">MQL5</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>apps</b>
+    <p>Collection of app projects</p>
+    <div class="meta-row">
+      <span class="lang">HTML</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>clipping</b>
+    <p>AI video clipping pipeline (code only)</p>
+    <div class="meta-row">
+      <span class="lang">Python</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>codex</b>
+    <p>Codex experiments and prototypes</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>dashboard-unity</b>
+    <p>Dashboard and Unity package</p>
+    <div class="meta-row">
+      <span class="lang">C#</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>divi-themes</b>
+    <p>Divi theme and child theme work</p>
+    <div class="meta-row">
+      <span class="lang">HTML</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>html5-website</b>
+    <p>HTML5 website project</p>
+    <div class="meta-row">
+      <span class="lang">HTML</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>mql5-experts</b>
+    <p>MQL5 expert advisors and indicators</p>
+    <div class="meta-row">
+      <span class="lang">MQL5</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>mzansi-voice</b>
+    <p>Mzansi Voice app</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>queue-web-app</b>
+    <p>Queue web app</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>sa-dropship-pipeline</b>
+    <p>South Africa dropship automation pipeline</p>
+    <div class="meta-row">
+      <span class="lang">Python</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>sentimentpulse</b>
+    <p>SentimentPulse app (Expo/React Native)</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>stackdock</b>
+    <p>StackDock local development dashboard and local agent</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>studdy-helper</b>
+    <p>Study helper web app</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>student-connect</b>
+    <p>Student Connect app</p>
+    <div class="meta-row">
+      <span class="lang">PHP</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>study-buddy-seo-ship</b>
+    <p>StudyBuddy SEO release assets</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>studybuddy-apk</b>
+    <p>StudyBuddy APK builds</p>
+    <div class="meta-row">
+      
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>studybuddy-playlisting</b>
+    <p>StudyBuddy Play Store listing assets</p>
+    <div class="meta-row">
+      
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>studybuddy-signing</b>
+    <p>StudyBuddy Android signing keys (private)</p>
+    <div class="meta-row">
+      
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>tradeedge</b>
+    <p>TradeEdge chart and analysis tool</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>tv-app</b>
+    <p>TV app</p>
+    <div class="meta-row">
+      <span class="lang">HTML</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>unisa</b>
+    <p>UnisA project</p>
+    <div class="meta-row">
+      
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>website-builder</b>
+    <p>Website builder project</p>
+    <div class="meta-row">
+      <span class="lang">TypeScript</span>
+      <span>2026-12-01</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>profilegenius</b>
+    <p>Base44 App: ProfileGenius</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-09-23</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>queue-marshal-base44</b>
+    <p>Base44 App: Queue-Marshal</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-08-16</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>academia-ai</b>
+    <p>Base44 App: Academia AI</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-08-02</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>teaching-practice-2026</b>
+    <p>Teaching Practice 2026 - Lesson Plans and Materials for Geography, History, and English.</p>
+    <div class="meta-row">
+      
+      <span>2026-05-03</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>rork-medibook---healthcare-appointment-booking-app</b>
+    <p>Created by Rork</p>
+    <div class="meta-row">
+      <span class="lang">TypeScript</span>
+      <span>2026-03-29</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>rork-eduassist-south-africa</b>
+    <p>Created by Rork</p>
+    <div class="meta-row">
+      <span class="lang">TypeScript</span>
+      <span>2026-03-28</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>rork-govjobs-aggregator</b>
+    <p>Created by Rork</p>
+    <div class="meta-row">
+      <span class="lang">TypeScript</span>
+      <span>2026-03-28</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>rork-healthplus-appointment-scheduler</b>
+    <p>Created by Rork</p>
+    <div class="meta-row">
+      <span class="lang">TypeScript</span>
+      <span>2026-03-28</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>rork-smartdocs---ai-cv---pdf-assistant</b>
+    <p>Created by Rork</p>
+    <div class="meta-row">
+      <span class="lang">TypeScript</span>
+      <span>2026-03-28</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>rork-student-question-paper-finder</b>
+    <p>Created by Rork</p>
+    <div class="meta-row">
+      <span class="lang">TypeScript</span>
+      <span>2026-03-28</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>rork-sa-edu-content-hub</b>
+    <p>Created by Rork</p>
+    <div class="meta-row">
+      <span class="lang">TypeScript</span>
+      <span>2026-03-27</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>rork-vivid-loop</b>
+    <p>Created by Rork</p>
+    <div class="meta-row">
+      <span class="lang">TypeScript</span>
+      <span>2026-03-27</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>ReadFluent</b>
+    <p>No description</p>
+    <div class="meta-row">
+      <span class="lang">JavaScript</span>
+      <span>2026-02-24</span>
+      <span class="lock">Private</span>
+    </div></div>
+<div class="repo private reveal"><b>dike-io</b>
+    <p>No description</p>
+    <div class="meta-row">
+      <span class="lang">TypeScript</span>
+      <span>2022-07-17</span>
+      <span class="lock">Private</span>
+    </div></div></div>
+    </div>
+  </section>
 
-  <div class="note">
-    <b style="color:var(--text)">What is a PWA?</b> Profile Genius, Queue Marshal, Study Buddy, Teacher's Pet and Desktop Control install like an app from the browser — no store needed. Tap <b>Install app</b> on Android/desktop, or on iPhone use <b>Share → Add to Home Screen</b>.
-  </div>
+  <section id="install" style="padding-top:20px">
+    <div class="wrap">
+      <div class="panel reveal" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <div style="max-width:640px">
+          <span class="kicker">Install as an app</span>
+          <h2 style="margin:8px 0 6px;font-size:24px">Profile Genius is a PWA</h2>
+          <p style="margin:0">Install the showcase from your browser — Android/desktop get the Install button, iPhone: Share → Add to Home Screen. Games like MELTDOWN and Fluffy Jump install separately inside their pages.</p>
+        </div>
+        <a class="btn solid" href="/faq.html">Read the FAQ</a>
+      </div>
+    </div>
+  </section>
 </main>
-
-<footer>
+<footer class="site">
   <div class="wrap row">
-    <div>© <span id="y">2026</span> Profile Genius · Pretoria, South Africa</div>
+    <div>© <span id="y"></span> Profile Genius · Pretoria, South Africa</div>
     <div>
+      <a href="/">Home</a>
+      <a href="/#repos">GitHub</a>
       <a href="https://queuemarshal.co.za" target="_blank" rel="noopener">Queue Marshal</a>
       <a href="mailto:nabstertsr@gmail.com">Contact</a>
       <a href="https://www.facebook.com/profile.php?id=61597201450205" target="_blank" rel="noopener">Facebook</a>
     </div>
   </div>
 </footer>
-
 <div class="engine" id="engine" aria-hidden="true">
   <div class="engine-bar">
     <b id="engineTitle">App</b>
@@ -181,176 +623,6 @@
   </div>
   <iframe id="engineFrame" title="App engine" allow="fullscreen; clipboard-write; autoplay; gamepad; microphone; camera; xr-spatial-tracking"></iframe>
 </div>
-
-<div class="installbar" id="installBar">
-  <div class="inner">
-    <img src="/icons/profile-genius.png" alt="" />
-    <div style="flex:1">
-      <b>Install Profile Genius</b>
-      <p id="installHint">Add the showcase to your home screen for one-tap access.</p>
-    </div>
-    <button id="installNow">Install</button>
-  </div>
-</div>
-
-<script>
-  const APPS = [
-    { id:'queue-marshal', type:'app', name:'Queue Marshal', tag:'Skip the queue. Any micro-gig, done today.',
-      desc:'Hire a verified local Marshal for queues, errands, car wash, shoe cleaning and bins. Built for South Africa.',
-      icon:'/icons/queue-marshal.png', web:'https://queuemarshal.co.za', play:'', live:true, badge:'Web · Android (in review)' },
-    { id:'desktop-control', type:'app', name:'Desktop Control', tag:'Your PC, in your pocket.',
-      desc:'Self-hosted remote desktop. Control your Windows PC from your phone browser with WebRTC video and input, paired with a 6-digit code.',
-      icon:'/icons/desktop-control.svg', web:'https://desktop-contr-app.netlify.app', play:'', live:true, badge:'Web · PWA' },
-    { id:'study-buddy', type:'app', name:'Study Buddy', tag:'AI homework help that teaches the method.',
-      desc:'Step-by-step homework help for students and parents — not just the answer.',
-      icon:'/icons/study-buddy.png', app:'/apps/study-buddy/', web:'https://study-buddy.profilegenius.fun', play:'com.nabstertsr.studybuddy.app', live:true },
-    { id:'teachers-pet', type:'app', name:"Teacher's Pet AI", tag:'Planning and classroom help for teachers.',
-      desc:'Lesson plans, assessments and admin support for South African teachers.',
-      icon:'/icons/teachers-pet.png', app:'/apps/teachers-pet/', web:'https://nabstertsrc.github.io/teachers-pet/', play:'com.teacherspet.app', live:true },
-    { id:'ubuntu-academic', type:'app', name:'Ubuntu Academic', tag:'Academic support for SA students.',
-      desc:'Study assistance and academic tools for students across South Africa.',
-      icon:'/icons/ubuntu-academic.png', web:'', play:'com.nabstertsr.eduassistsouthafrica', live:true },
-    { id:'sagrac', type:'app', name:'SAGRAC', tag:'South African admin, simplified.',
-      desc:'A companion for everyday South African admin. In testing — coming to Google Play.',
-      icon:'/icons/sagrac.png', web:'', play:'', live:false },
-    { id:'gov-job', type:'app', name:'Gov Job', tag:'Government vacancies in one place.',
-      desc:'Find public-sector job openings without hunting through a dozen sites. In testing.',
-      icon:'/icons/gov-job.png', web:'', play:'', live:false },
-    { id:'medi-book', type:'app', name:'Medi Book', tag:'Healthcare appointments, simplified.',
-      desc:'Book and manage clinic and healthcare appointments. In testing.',
-      icon:'/icons/medi-book.png', web:'', play:'', live:false },
-    { id:'meltdown', type:'game', name:'MELTDOWN: Lava Runner', tag:'Outrun the lava.',
-      desc:'A fast arcade runner — dodge, jump and survive the meltdown.',
-      icon:'/icons/meltdown.png', app:'/apps/meltdown/', web:'', play:'com.antigravity.meltdown', live:true },
-    { id:'neon-dash', type:'game', name:'Neon Dash', tag:'Neon arcade runner.',
-      desc:'Dash through a neon world at full speed. One more run.',
-      icon:'/icons/neon-dash.png', web:'', play:'com.trae.gdunity', live:true },
-    { id:'fluffy-jump', type:'game', name:'Fluffy Jump', tag:'Jump, dodge, repeat.',
-      desc:'A casual jumper with simple controls and a hard-to-beat high score. In testing.',
-      icon:'/icons/fluffy-jump.png', app:'/apps/fluffy-jump/', web:'', play:'', live:true },
-    { id:'bounce-3d', type:'game', name:'Bounce 3D', tag:'50 levels of bounce.',
-      desc:'Bounce through 50 hand-built 3D levels. In testing.',
-      icon:'/icons/bounce-3d.png', web:'', play:'', live:false },
-    { id:'neon-snake', type:'game', name:'Neon Snake', tag:'Trivia-powered neon snake.',
-      desc:'A futuristic snake game with trivia categories, skins, speed controls and neon effects. Play right here.',
-      icon:'/icons/neon-snake.png', app:'/apps/neon-snake/', web:'', play:'', live:true, badge:'Web · Play here' },
-    { id:'word-quest', type:'game', name:'Word Quest', tag:'Gamified grammar adventure.',
-      desc:'Master grammar through a board-game journey — vocabulary, challenges and levels. Play right here.',
-      icon:'/icons/word-quest.png', app:'/apps/word-quest/', web:'', play:'', live:true, badge:'Web · Play here' },
-    { id:'acadamate', type:'app', name:'Acadamate', tag:'Academic management & AI lab.',
-      desc:'OCR document scanning, assignment analysis, PDF tools and a study laboratory for students.',
-      icon:'/icons/acadamate.png', app:'/apps/acadamate/', web:'', play:'', live:true, badge:'Web · Open here' }
-  ];
-
-  const grid = document.getElementById('apps');
-  const q = document.getElementById('q');
-  let filter = 'all';
-
-  const playUrl = (id) => `https://play.google.com/store/apps/details?id=${id}`;
-
-  function card(a) {
-    const badges = [`<span class="badge">${a.type === 'game' ? 'Game' : 'App'}</span>`];
-    if (a.web) badges.push('<span class="badge live">Web</span>');
-    if (a.play) badges.push('<span class="badge live">Google Play</span>');
-    if (a.badge) badges.push(`<span class="badge">${a.badge}</span>`);
-    if (!a.live && !a.web) badges.push('<span class="badge">Soon</span>');
-
-    let actions = '';
-    if (a.app) actions += `<button class="btn solid" data-app="${a.app}" data-title="${a.name}">${a.type === 'game' ? 'Play here' : 'Open here'}</button>`;
-    else if (a.web) actions += `<a class="btn solid" href="${a.web}" target="_blank" rel="noopener">Open app</a>`;
-    if (a.play) actions += `<a class="btn" href="${playUrl(a.play)}" target="_blank" rel="noopener">Google Play</a>`;
-    else if (a.app && a.web) actions += `<a class="btn" href="${a.web}" target="_blank" rel="noopener">Open</a>`;
-    if (!a.app && !a.web && !a.play) actions += `<span class="btn soon">Coming soon</span>`;
-
-    return `<article class="card" data-type="${a.type}" data-name="${(a.name + ' ' + a.tag).toLowerCase()}">
-      <div class="top">
-        <img class="icon" src="${a.icon}" alt="${a.name} icon" loading="lazy" width="56" height="56" />
-        <div><h3 class="name">${a.name}</h3><p class="tag">${a.tag}</p></div>
-      </div>
-      <div class="badges">${badges.join('')}</div>
-      <div class="actions">${actions}</div>
-    </article>`;
-  }
-
-  function render() {
-    const term = (q.value || '').toLowerCase().trim();
-    const list = APPS.filter(a => (filter === 'all' || a.type === filter) &&
-      (!term || (a.name + ' ' + a.tag + ' ' + a.desc).toLowerCase().includes(term)));
-    grid.innerHTML = list.map(card).join('') || '<p style="color:#9DB8A8">Nothing matches that search.</p>';
-  }
-
-  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-    t.classList.add('active'); filter = t.dataset.filter; render();
-  }));
-  q.addEventListener('input', render);
-  document.getElementById('y').textContent = new Date().getFullYear();
-  document.getElementById('statTotal').textContent = APPS.length;
-  document.getElementById('statLive').textContent = APPS.filter(a => a.play).length;
-  document.getElementById('statWeb').textContent = APPS.filter(a => a.web || a.app).length;
-  render();
-
-  // PWA install
-  let deferred = null;
-  const bar = document.getElementById('installBar');
-  const topBtn = document.getElementById('installTop');
-  const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  const isiOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault(); deferred = e;
-    if (!isStandalone()) { bar.classList.add('show'); topBtn.hidden = false; }
-  });
-  window.addEventListener('appinstalled', () => {
-    deferred = null; bar.classList.remove('show'); topBtn.hidden = true;
-  });
-
-  function install() {
-    if (deferred) { deferred.prompt(); deferred.userChoice.finally(() => { deferred = null; }); return; }
-    if (isiOS) {
-      document.getElementById('installHint').textContent = 'Tap Share, then "Add to Home Screen".';
-    }
-  }
-  document.getElementById('installNow').addEventListener('click', install);
-  topBtn.addEventListener('click', install);
-
-  if (isiOS && !isStandalone()) {
-    bar.classList.add('show');
-    document.getElementById('installHint').textContent = 'Tap Share, then "Add to Home Screen".';
-    document.getElementById('installNow').textContent = 'Got it';
-    document.getElementById('installNow').onclick = () => bar.classList.remove('show');
-  }
-
-  // App engine — runs hosted apps inside the hub without leaving the page
-  const engine = document.getElementById('engine');
-  const frame = document.getElementById('engineFrame');
-  const engineTitle = document.getElementById('engineTitle');
-  const engineNew = document.getElementById('engineNew');
-
-  function openApp(path, name) {
-    engineTitle.textContent = name;
-    engineNew.href = path;
-    frame.src = path;
-    engine.classList.add('show');
-    engine.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeApp() {
-    engine.classList.remove('show');
-    engine.setAttribute('aria-hidden', 'true');
-    frame.src = 'about:blank';
-    document.body.style.overflow = '';
-  }
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-app]');
-    if (btn) { e.preventDefault(); openApp(btn.dataset.app, btn.dataset.title); }
-  });
-  document.getElementById('engineClose').addEventListener('click', closeApp);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && engine.classList.contains('show')) closeApp(); });
-
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
-  }
-</script>
+<script src="/site.js" defer></script>
 </body>
 </html>

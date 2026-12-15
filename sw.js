@@ -1,6 +1,6 @@
 /* Profile Genius shell — offline-capable landing page. */
-const CACHE = 'pg-shell-v3';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/profile-genius.png', '/icons/icon-192.png'];
+const CACHE = 'pg-shell-v4';
+const SHELL = ['/', '/index.html', '/site.css', '/site.js', '/manifest.webmanifest', '/icons/profile-genius.png', '/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

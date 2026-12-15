@@ -1,0 +1,452 @@
+[
+  {
+    "name": "profilegenius-hub",
+    "desc": "Profile Genius — apps and games by Nabster Tsr",
+    "url": "https://github.com/Nabstertsrc/profilegenius-hub",
+    "lang": "HTML",
+    "stars": 0,
+    "pushed": "2026-12-15",
+    "private": false
+  },
+  {
+    "name": "desktop-contr",
+    "desc": "",
+    "url": "https://github.com/Nabstertsrc/desktop-contr",
+    "lang": "TypeScript",
+    "stars": 0,
+    "pushed": "2026-12-14",
+    "private": false
+  },
+  {
+    "name": "Queue-Marshal-",
+    "desc": "Fnb Heckathon",
+    "url": "https://github.com/Nabstertsrc/Queue-Marshal-",
+    "lang": "TypeScript",
+    "stars": 0,
+    "pushed": "2026-12-13",
+    "private": false
+  },
+  {
+    "name": "study-BUDDy",
+    "desc": "",
+    "url": "https://github.com/Nabstertsrc/study-BUDDy",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-12-13",
+    "private": false
+  },
+  {
+    "name": "teachers-pet",
+    "desc": "",
+    "url": "https://github.com/Nabstertsrc/teachers-pet",
+    "lang": "HTML",
+    "stars": 0,
+    "pushed": "2026-12-13",
+    "private": false
+  },
+  {
+    "name": "queue-marshal-legal",
+    "desc": "Queue Marshal privacy policy and legal pages",
+    "url": "https://github.com/Nabstertsrc/queue-marshal-legal",
+    "lang": "HTML",
+    "stars": 0,
+    "pushed": "2026-12-09",
+    "private": false
+  },
+  {
+    "name": "sagrac-legal",
+    "desc": "",
+    "url": "https://github.com/Nabstertsrc/sagrac-legal",
+    "lang": "HTML",
+    "stars": 0,
+    "pushed": "2026-12-03",
+    "private": false
+  },
+  {
+    "name": "mARK",
+    "desc": "",
+    "url": "https://github.com/Nabstertsrc/mARK",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": false
+  },
+  {
+    "name": "MELTDOWN",
+    "desc": "",
+    "url": "https://github.com/Nabstertsrc/MELTDOWN",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": false
+  },
+  {
+    "name": "STUDENT-BUDDY",
+    "desc": "",
+    "url": "https://github.com/Nabstertsrc/STUDENT-BUDDY",
+    "lang": "",
+    "stars": 0,
+    "pushed": "2026-02-25",
+    "private": false
+  },
+  {
+    "name": "queue-marshal-signing",
+    "desc": "Queue Marshal Android upload key (private)",
+    "url": "https://github.com/Nabstertsrc/queue-marshal-signing",
+    "lang": "",
+    "stars": 0,
+    "pushed": "2026-12-08",
+    "private": true
+  },
+  {
+    "name": "rork-queue-marshal-app",
+    "desc": "Created by Rork",
+    "url": "https://github.com/Nabstertsrc/rork-queue-marshal-app",
+    "lang": "TypeScript",
+    "stars": 0,
+    "pushed": "2026-12-08",
+    "private": true
+  },
+  {
+    "name": "ai-bot",
+    "desc": "AI bot project",
+    "url": "https://github.com/Nabstertsrc/ai-bot",
+    "lang": "MQL5",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "ai-robot",
+    "desc": "MQL5 expert advisor - FVG Pennant",
+    "url": "https://github.com/Nabstertsrc/ai-robot",
+    "lang": "MQL5",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "apps",
+    "desc": "Collection of app projects",
+    "url": "https://github.com/Nabstertsrc/apps",
+    "lang": "HTML",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "clipping",
+    "desc": "AI video clipping pipeline (code only)",
+    "url": "https://github.com/Nabstertsrc/clipping",
+    "lang": "Python",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "codex",
+    "desc": "Codex experiments and prototypes",
+    "url": "https://github.com/Nabstertsrc/codex",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "dashboard-unity",
+    "desc": "Dashboard and Unity package",
+    "url": "https://github.com/Nabstertsrc/dashboard-unity",
+    "lang": "C#",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "divi-themes",
+    "desc": "Divi theme and child theme work",
+    "url": "https://github.com/Nabstertsrc/divi-themes",
+    "lang": "HTML",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "html5-website",
+    "desc": "HTML5 website project",
+    "url": "https://github.com/Nabstertsrc/html5-website",
+    "lang": "HTML",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "mql5-experts",
+    "desc": "MQL5 expert advisors and indicators",
+    "url": "https://github.com/Nabstertsrc/mql5-experts",
+    "lang": "MQL5",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "mzansi-voice",
+    "desc": "Mzansi Voice app",
+    "url": "https://github.com/Nabstertsrc/mzansi-voice",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "queue-web-app",
+    "desc": "Queue web app",
+    "url": "https://github.com/Nabstertsrc/queue-web-app",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "sa-dropship-pipeline",
+    "desc": "South Africa dropship automation pipeline",
+    "url": "https://github.com/Nabstertsrc/sa-dropship-pipeline",
+    "lang": "Python",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "sentimentpulse",
+    "desc": "SentimentPulse app (Expo/React Native)",
+    "url": "https://github.com/Nabstertsrc/sentimentpulse",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "stackdock",
+    "desc": "StackDock local development dashboard and local agent",
+    "url": "https://github.com/Nabstertsrc/stackdock",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "studdy-helper",
+    "desc": "Study helper web app",
+    "url": "https://github.com/Nabstertsrc/studdy-helper",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "student-connect",
+    "desc": "Student Connect app",
+    "url": "https://github.com/Nabstertsrc/student-connect",
+    "lang": "PHP",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "study-buddy-seo-ship",
+    "desc": "StudyBuddy SEO release assets",
+    "url": "https://github.com/Nabstertsrc/study-buddy-seo-ship",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "studybuddy-apk",
+    "desc": "StudyBuddy APK builds",
+    "url": "https://github.com/Nabstertsrc/studybuddy-apk",
+    "lang": "",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "studybuddy-playlisting",
+    "desc": "StudyBuddy Play Store listing assets",
+    "url": "https://github.com/Nabstertsrc/studybuddy-playlisting",
+    "lang": "",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "studybuddy-signing",
+    "desc": "StudyBuddy Android signing keys (private)",
+    "url": "https://github.com/Nabstertsrc/studybuddy-signing",
+    "lang": "",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "tradeedge",
+    "desc": "TradeEdge chart and analysis tool",
+    "url": "https://github.com/Nabstertsrc/tradeedge",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "tv-app",
+    "desc": "TV app",
+    "url": "https://github.com/Nabstertsrc/tv-app",
+    "lang": "HTML",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "unisa",
+    "desc": "UnisA project",
+    "url": "https://github.com/Nabstertsrc/unisa",
+    "lang": "",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "website-builder",
+    "desc": "Website builder project",
+    "url": "https://github.com/Nabstertsrc/website-builder",
+    "lang": "TypeScript",
+    "stars": 0,
+    "pushed": "2026-12-01",
+    "private": true
+  },
+  {
+    "name": "profilegenius",
+    "desc": "Base44 App: ProfileGenius",
+    "url": "https://github.com/Nabstertsrc/profilegenius",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-09-23",
+    "private": true
+  },
+  {
+    "name": "queue-marshal-base44",
+    "desc": "Base44 App: Queue-Marshal",
+    "url": "https://github.com/Nabstertsrc/queue-marshal-base44",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-08-16",
+    "private": true
+  },
+  {
+    "name": "academia-ai",
+    "desc": "Base44 App: Academia AI",
+    "url": "https://github.com/Nabstertsrc/academia-ai",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-08-02",
+    "private": true
+  },
+  {
+    "name": "teaching-practice-2026",
+    "desc": "Teaching Practice 2026 - Lesson Plans and Materials for Geography, History, and English.",
+    "url": "https://github.com/Nabstertsrc/teaching-practice-2026",
+    "lang": "",
+    "stars": 0,
+    "pushed": "2026-05-03",
+    "private": true
+  },
+  {
+    "name": "rork-medibook---healthcare-appointment-booking-app",
+    "desc": "Created by Rork",
+    "url": "https://github.com/Nabstertsrc/rork-medibook---healthcare-appointment-booking-app",
+    "lang": "TypeScript",
+    "stars": 0,
+    "pushed": "2026-03-29",
+    "private": true
+  },
+  {
+    "name": "rork-eduassist-south-africa",
+    "desc": "Created by Rork",
+    "url": "https://github.com/Nabstertsrc/rork-eduassist-south-africa",
+    "lang": "TypeScript",
+    "stars": 0,
+    "pushed": "2026-03-28",
+    "private": true
+  },
+  {
+    "name": "rork-govjobs-aggregator",
+    "desc": "Created by Rork",
+    "url": "https://github.com/Nabstertsrc/rork-govjobs-aggregator",
+    "lang": "TypeScript",
+    "stars": 0,
+    "pushed": "2026-03-28",
+    "private": true
+  },
+  {
+    "name": "rork-healthplus-appointment-scheduler",
+    "desc": "Created by Rork",
+    "url": "https://github.com/Nabstertsrc/rork-healthplus-appointment-scheduler",
+    "lang": "TypeScript",
+    "stars": 0,
+    "pushed": "2026-03-28",
+    "private": true
+  },
+  {
+    "name": "rork-smartdocs---ai-cv---pdf-assistant",
+    "desc": "Created by Rork",
+    "url": "https://github.com/Nabstertsrc/rork-smartdocs---ai-cv---pdf-assistant",
+    "lang": "TypeScript",
+    "stars": 0,
+    "pushed": "2026-03-28",
+    "private": true
+  },
+  {
+    "name": "rork-student-question-paper-finder",
+    "desc": "Created by Rork",
+    "url": "https://github.com/Nabstertsrc/rork-student-question-paper-finder",
+    "lang": "TypeScript",
+    "stars": 0,
+    "pushed": "2026-03-28",
+    "private": true
+  },
+  {
+    "name": "rork-sa-edu-content-hub",
+    "desc": "Created by Rork",
+    "url": "https://github.com/Nabstertsrc/rork-sa-edu-content-hub",
+    "lang": "TypeScript",
+    "stars": 0,
+    "pushed": "2026-03-27",
+    "private": true
+  },
+  {
+    "name": "rork-vivid-loop",
+    "desc": "Created by Rork",
+    "url": "https://github.com/Nabstertsrc/rork-vivid-loop",
+    "lang": "TypeScript",
+    "stars": 0,
+    "pushed": "2026-03-27",
+    "private": true
+  },
+  {
+    "name": "ReadFluent",
+    "desc": "",
+    "url": "https://github.com/Nabstertsrc/ReadFluent",
+    "lang": "JavaScript",
+    "stars": 0,
+    "pushed": "2026-02-24",
+    "private": true
+  },
+  {
+    "name": "dike-io",
+    "desc": "",
+    "url": "https://github.com/Nabstertsrc/dike-io",
+    "lang": "TypeScript",
+    "stars": 0,
+    "pushed": "2022-07-17",
+    "private": true
+  }
+]
