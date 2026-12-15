@@ -75,13 +75,13 @@ header.site.scrolled { background: rgba(236,233,226,.82); backdrop-filter: blur(
 .hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 84px 84px; opacity: .5; mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 80%); pointer-events: none; }
 .hero-kicker { display: flex; align-items: center; gap: 14px; color: var(--muted); margin-bottom: 34px; }
 .hero-kicker::before { content: ""; width: 44px; height: 1.5px; background: var(--ink); }
-.hero-title { margin: 0; font-weight: 600; font-size: clamp(52px, 11.4vw, 176px); line-height: .88; letter-spacing: -.055em; text-transform: none; }
+.hero-title { margin: 0; font-weight: 600; font-size: clamp(50px, 9.6vw, 148px); line-height: .9; letter-spacing: -.055em; text-transform: none; }
 .hero-title .line { display: block; overflow: hidden; }
 .hero-title .line > span { display: inline-block; transform: translateY(115%); transition: transform 1.05s cubic-bezier(.19,1,.22,1); }
 .hero-title .line > span.in { transform: translateY(0); }
-.hero-title .ind-1 { margin-left: 12vw; }
-.hero-title .ind-2 { margin-left: 40vw; }
-.hero-title .ind-3 { margin-left: 18vw; }
+.hero-title .ind-1 { margin-left: 9vw; }
+.hero-title .ind-2 { margin-left: 25vw; }
+.hero-title .ind-3 { margin-left: 12vw; }
 .hero-title em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.02em; }
 .hero-bottom { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; align-items: end; margin-top: 44px; padding-bottom: 34px; }
 .hero-copy { max-width: 420px; color: var(--ink-2); font-size: clamp(15px, 1.5vw, 18px); border-left: 2px solid var(--orange); padding-left: 16px; }
@@ -254,9 +254,9 @@ a.dl-item:hover .sub { color: rgba(236,233,226,.7); }
   .repo-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 860px) {
-  .hero-title .ind-1 { margin-left: 4vw; }
-  .hero-title .ind-2 { margin-left: 14vw; }
-  .hero-title .ind-3 { margin-left: 5vw; }
+  .hero-title .ind-1 { margin-left: 3vw; }
+  .hero-title .ind-2 { margin-left: 10vw; }
+  .hero-title .ind-3 { margin-left: 4vw; }
   .hero-bottom { grid-template-columns: 1fr; }
   .hero-side { align-items: flex-start; }
   .hero-side .actions { justify-content: flex-start; }
