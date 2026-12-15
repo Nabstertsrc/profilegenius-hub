@@ -1,8 +1,34 @@
-/* Profile Genius — interactions & scroll effects */
+/* Profile Genius — agency interactions */
 (function () {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Top scroll progress bar
+  /* Preloader + hero line reveal */
+  const pre = document.getElementById('preloader');
+  const revealHeroLines = () => {
+    document.querySelectorAll('.hero-title .line > span').forEach((s, i) => {
+      setTimeout(() => s.classList.add('in'), reduce ? 0 : i * 110);
+    });
+  };
+  if (pre) {
+    const countEl = pre.querySelector('.pl-count');
+    const dur = reduce ? 0 : 900;
+    const start = performance.now();
+    const tick = (now) => {
+      const p = dur === 0 ? 1 : Math.min(1, (now - start) / dur);
+      if (countEl) countEl.textContent = Math.round(p * 100) + '%';
+      if (p < 1) requestAnimationFrame(tick);
+      else setTimeout(() => {
+        pre.classList.add('done');
+        revealHeroLines();
+        setTimeout(() => { pre.style.display = 'none'; }, 950);
+      }, reduce ? 0 : 120);
+    };
+    requestAnimationFrame(tick);
+  } else {
+    revealHeroLines();
+  }
+
+  /* Scroll progress */
   const bar = document.getElementById('scrollbar');
   if (bar) {
     let raf = null;
@@ -16,42 +42,101 @@
     update();
   }
 
-  // Header state on scroll
+  /* Header state */
   const header = document.querySelector('header.site');
   if (header) {
-    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
 
-  // Reveal on scroll
+  /* Custom cursor */
+  const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduce) {
+    const dot = document.createElement('div');
+    const ring = document.createElement('div');
+    dot.className = 'cursor-dot';
+    ring.className = 'cursor-ring';
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+    let mx = -100, my = -100, rx = -100, ry = -100;
+    window.addEventListener('pointermove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
+    }, { passive: true });
+    const loop = () => {
+      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+    document.addEventListener('pointerover', (e) => {
+      const t = e.target.closest('a, button, .work-row, .repo, .dl-item, input');
+      ring.classList.toggle('hover', !!t);
+    });
+  }
+
+  /* Reveal on scroll */
   const reveals = document.querySelectorAll('.reveal');
   if (reveals.length) {
-    if (reduce || !('IntersectionObserver' in window)) {
-      reveals.forEach(el => el.classList.add('in'));
-    } else {
+    if (reduce || !('IntersectionObserver' in window)) reveals.forEach(el => el.classList.add('in'));
+    else {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            io.unobserve(entry.target);
-          }
+          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
         });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
       reveals.forEach(el => io.observe(el));
     }
   }
 
-  // Animated counters
+  /* Word-by-word statement reveal on scroll */
+  const splits = document.querySelectorAll('.split-words');
+  if (splits.length) {
+    splits.forEach((el) => {
+      const text = el.textContent || '';
+      el.textContent = '';
+      text.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { el.appendChild(document.createTextNode(' ')); return; }
+        const span = document.createElement('span');
+        span.className = 'w';
+        span.textContent = part;
+        el.appendChild(span);
+      });
+    });
+    if (reduce) {
+      splits.forEach(el => el.querySelectorAll('.w').forEach(w => w.classList.add('on')));
+    } else {
+      let raf = null;
+      const update = () => {
+        const vh = window.innerHeight;
+        splits.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          const total = rect.height + vh * 0.35;
+          const passed = (vh * 0.85 - rect.top) / total;
+          const p = Math.max(0, Math.min(1, passed));
+          const words = el.querySelectorAll('.w');
+          const n = Math.round(p * words.length);
+          words.forEach((w, i) => w.classList.toggle('on', i < n));
+        });
+        raf = null;
+      };
+      window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  }
+
+  /* Counters */
   const counters = document.querySelectorAll('[data-count]');
   if (counters.length) {
     const run = (el) => {
       const target = parseInt(el.dataset.count, 10) || 0;
       if (reduce) { el.textContent = String(target); return; }
-      const start = performance.now();
-      const dur = 1100;
+      const t0 = performance.now();
       const tick = (now) => {
-        const p = Math.min(1, (now - start) / dur);
+        const p = Math.min(1, (now - t0) / 1200);
         el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
         if (p < 1) requestAnimationFrame(tick);
       };
@@ -66,50 +151,22 @@
     }
   }
 
-  // Parallax orbs
-  const orbs = document.querySelectorAll('.orb');
-  if (orbs.length && !reduce) {
-    let raf = null;
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        const y = window.scrollY;
-        orbs.forEach((orb, i) => {
-          const speed = i === 0 ? 0.12 : -0.08;
-          orb.style.transform = `translate3d(0, ${y * speed}px, 0)`;
-        });
-        raf = null;
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
-  // Pointer tilt on cards (desktop, fine pointer)
-  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('.card, .repo').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-3px)`;
-      });
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    });
-  }
-
-  // App filter + search (index page)
-  const grid = document.getElementById('apps-grid');
+  /* Work filter + search */
+  const grid = document.getElementById('work-list');
   if (grid) {
     let filter = 'all';
     const q = document.getElementById('q');
-    const cards = Array.from(grid.querySelectorAll('.card'));
+    const rows = Array.from(grid.querySelectorAll('.work-row'));
     const apply = () => {
       const term = (q && q.value ? q.value : '').toLowerCase().trim();
-      cards.forEach((card) => {
-        const okType = filter === 'all' || card.dataset.type === filter;
-        const hay = (card.dataset.name || '') + ' ' + (card.textContent || '').toLowerCase();
+      rows.forEach((row, i) => {
+        const okType = filter === 'all' || row.dataset.type === filter;
+        const hay = (row.dataset.name || '') + ' ' + (row.textContent || '').toLowerCase();
         const okTerm = !term || hay.toLowerCase().includes(term);
-        card.style.display = okType && okTerm ? '' : 'none';
+        const show = okType && okTerm;
+        row.style.display = show ? '' : 'none';
+        const num = row.querySelector('.num');
+        if (num && show) num.textContent = String(i + 1).padStart(2, '0');
       });
     };
     document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
@@ -121,7 +178,7 @@
     if (q) q.addEventListener('input', apply);
   }
 
-  // In-page app engine
+  /* In-page app engine */
   const engine = document.getElementById('engine');
   if (engine) {
     const frame = document.getElementById('engineFrame');
@@ -149,29 +206,29 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && engine.classList.contains('show')) close(); });
   }
 
-  // PWA install prompt (index only)
+  /* PWA install */
   const installBtn = document.getElementById('installTop');
   if (installBtn) {
     let deferred = null;
     const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (!standalone && (ios || deferred)) installBtn.hidden = false;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault(); deferred = e;
-      if (!standalone) installBtn.hidden = false;
-    });
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; if (!standalone) installBtn.hidden = false; });
     window.addEventListener('appinstalled', () => { installBtn.hidden = true; deferred = null; });
+    if (!standalone && ios) installBtn.hidden = false;
     installBtn.addEventListener('click', () => {
       if (deferred) { deferred.prompt(); deferred = null; }
       else if (ios) alert('Tap Share, then "Add to Home Screen" to install Profile Genius.');
     });
   }
 
+  /* Service worker */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then((reg) => {
-        reg.update().catch(() => {});
-      }).catch(() => {});
+      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
     });
   }
+
+  /* Footer year */
+  const y = document.getElementById('y');
+  if (y) y.textContent = new Date().getFullYear();
 })();

@@ -6,13 +6,13 @@
   <title>Desktop Control — Your PC, in your pocket. | Profile Genius</title>
   <meta name="description" content="Self-hosted remote desktop — control your Windows PC from your phone browser." />
   <link rel="canonical" href="https://profilegenius.fun/app-desktop-control.html" />
-  <meta name="theme-color" content="#070A08" />
+  <meta name="theme-color" content="#ECE9E2" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" href="/icons/profile-genius.png" />
   <link rel="apple-touch-icon" href="/icons/profile-genius.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Profile Genius" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Profile Genius" />
@@ -21,137 +21,144 @@
   <meta property="og:url" content="https://profilegenius.fun/app-desktop-control.html" />
   <meta property="og:image" content="https://profilegenius.fun/icons/profile-genius.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/site.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desktop Control","description":"Desktop Control is a self-hosted remote desktop built around WebRTC. Install the Windows host agent, open the PWA on your phone and pair with a 6-digit code. You get live screen video, touch trackpad, on-screen keyboard and modifier keys — peer-to-peer, with your own signalling server.","applicationCategory":"UtilitiesApplication","operatingSystem":"Android, Web, Windows","url":"https://profilegenius.fun/app-desktop-control.html","image":"https://profilegenius.fun/icons/desktop-control.svg","author":{"@type":"Person","name":"Nabster Tsr"},"offers":{"@type":"Offer","price":"0","priceCurrency":"ZAR"}}</script>
 </head>
 <body>
+<div id="preloader" aria-hidden="true"><div class="pl-brand">Profile Genius<i>®</i></div><div class="pl-count">0%</div></div>
 <div id="scrollbar"></div>
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="/">
       <img src="/icons/profile-genius.png" alt="Profile Genius" />
-      <div><b>Profile Genius</b><span>Apps &amp; games by Nabster Tsr</span></div>
+      <span>Profile Genius<sup>®</sup></span>
     </a>
     <nav class="nav">
-      <a href="/#apps">Apps</a>
-      <a href="/#apps">Games</a>
-      <a href="/#repos" class="hide-sm">GitHub</a>
-      <a href="https://queuemarshal.co.za" target="_blank" rel="noopener" class="hide-sm">Queue Marshal</a>
+      <a href="/#work">Work</a>
+      <a href="/#studio">Studio</a>
+      <a href="/#repos">GitHub</a>
+      <a href="/#contact">Contact</a>
     </nav>
-    <button id="installTop" class="btn solid sm" hidden>Install app</button>
+    <a class="nav-cta" href="mailto:nabstertsr@gmail.com">Start a project <span>→</span></a>
+    <button id="installTop" class="btn sm lime" hidden style="margin-left:8px">Install app</button>
   </div>
 </header>
 <main>
   <section class="detail-hero">
     <div class="wrap">
-      <div class="crumbs"><a href="/">Profile Genius</a> / <a href="/#apps">Apps</a> / Desktop Control</div>
-      <div class="detail-top reveal">
+      <div class="crumbs mono"><a href="/">Profile Genius</a> / <a href="/#work">Work</a> / Desktop Control</div>
+      <div class="detail-top">
         <img class="icon" src="/icons/desktop-control.svg" alt="Desktop Control icon" width="110" height="110" />
         <div>
-          <div class="badges" style="margin-bottom:14px">
-            <span class="badge">App</span>
-            <span class="badge live">Web</span>
-            
-            
-            <span class="badge live">Windows</span>
-            <span class="badge live">Available</span>
-          </div>
-          <h1 class="grad-text">Desktop Control</h1>
+          <div class="hero-kicker mono" style="margin-bottom:16px">( 02 ) — Available now</div>
+          <h1>Desktop Control</h1>
           <p class="tagline">Your PC, in your pocket.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:14px">
+  <section style="padding-top:20px">
     <div class="wrap detail-grid">
       <div>
         <div class="panel reveal">
-          <span class="kicker">About</span>
-          <h2 style="margin-top:8px">What is Desktop Control?</h2>
+          <span class="mono kicker">About the product</span>
+          <h2>What is Desktop Control?</h2>
           <p>Desktop Control is a self-hosted remote desktop built around WebRTC. Install the Windows host agent, open the PWA on your phone and pair with a 6-digit code. You get live screen video, touch trackpad, on-screen keyboard and modifier keys — peer-to-peer, with your own signalling server.</p>
         </div>
-        <div class="panel reveal" style="margin-top:16px" data-delay="1">
-          <span class="kicker">Features</span>
-          <h2 style="margin-top:8px">What's inside</h2>
+        <div class="panel reveal" style="margin-top:18px" data-delay="1">
+          <span class="mono kicker">Capabilities</span>
+          <h2>What's inside</h2>
           <ul><li>Windows host agent (Electron)</li><li>Phone client works as an installable PWA</li><li>WebRTC peer-to-peer video + input</li><li>6-digit pairing, self-hosted signalling</li><li>Touch trackpad + on-screen keyboard</li><li>Portable Windows build — no installer required</li></ul>
         </div>
       </div>
       <div>
         <div class="panel reveal" data-delay="1">
-          <span class="kicker">Download</span>
-          <h2 style="margin-top:8px">Get Desktop Control</h2>
+          <span class="mono kicker">Get the app</span>
+          <h2>Download Desktop Control</h2>
           <div class="dl-group">
-            <a class="dl-item" href="https://desktop-contr-app.netlify.app" target="_blank" rel="noopener">
-      <span class="os">WEB</span><span><b>Open web app</b><span>Opens in a new tab</span></span>
-    </a>
-            <div class="dl-item disabled"><span class="os">AND</span><span><b>Android build</b><span>Coming soon</span></span></div>
+            <a class="dl-item" href="https://desktop-contr-app.netlify.app" target="_blank" rel="noopener"><span class="os">WEB</span><span><b>Open web app</b><span class="sub">Opens in a new tab</span></span></a>
+            <div class="dl-item disabled"><span class="os">AND</span><span><b>Android build</b><span class="sub">Coming soon</span></span></div>
             
-            <a class="dl-item" href="https://github.com/Nabstertsrc/profilegenius-hub/releases/download/downloads-v1/desktop-control-windows.exe" target="_blank" rel="noopener">
-      <span class="os">WIN</span><span><b>Download for Windows</b><span>Portable .exe · Windows 10/11</span></span>
-    </a>
-            <a class="dl-item" href="https://github.com/Nabstertsrc/desktop-contr" target="_blank" rel="noopener">
-      <span class="os">GIT</span><span><b>View source on GitHub</b><span>Code & releases</span></span>
-    </a>
+            <a class="dl-item" href="https://github.com/Nabstertsrc/profilegenius-hub/releases/download/downloads-v1/desktop-control-windows.exe" target="_blank" rel="noopener"><span class="os">WIN</span><span><b>Download for Windows</b><span class="sub">Portable .exe · Windows 10/11</span></span></a>
+            <a class="dl-item" href="https://github.com/Nabstertsrc/desktop-contr" target="_blank" rel="noopener"><span class="os">GIT</span><span><b>View source on GitHub</b><span class="sub">Code & releases</span></span></a>
           </div>
           <div class="meta">
             <div><span>Category</span><span>App</span></div>
             <div><span>Platforms</span><span>Web, Windows</span></div>
             <div><span>Price</span><span>Free</span></div>
-            <div><span>Developer</span><span>Nabster Tsr</span></div>
+            <div><span>Studio</span><span>Profile Genius · Nabster Tsr</span></div>
           </div>
-          <p style="margin-top:16px;font-size:12.5px;color:var(--dim)">Downloads are hosted on GitHub Releases. Android may ask you to allow installs from your browser. Windows builds are portable — no installer needed.</p>
+          <p style="margin-top:16px;font-size:12.5px;color:var(--muted)">Downloads are hosted on GitHub Releases. Android may ask you to allow installs from your browser. Windows builds are portable — no installer needed.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="related">
+  <section class="related" style="padding-top:10px;padding-bottom:80px">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="kicker">More like this</span><h2>Other apps</h2></div>
-        <a class="btn sm" href="/#apps">View all</a>
+        <div><div class="sec-label mono">( Next )</div><h2>Other apps</h2></div>
+        <a class="btn sm" href="/#work">View all work <span class="arrow">→</span></a>
       </div>
-      <div class="grid"><article class="card reveal" data-type="app" data-name="queue marshal skip the queue. any micro-gig, done today. hire a verified local marshal for queues, errands, car wash, shoe cleaning and bins." data-delay="0">
+      <div class="work-list">
+        <article class="work-row reveal" data-type="app" data-name="queue marshal skip the queue. any micro-gig, done today. hire a verified local marshal for queues, errands, car wash, shoe cleaning and bins.">
     <a class="card-link" href="/app-queue-marshal.html" aria-label="Queue Marshal details"></a>
-    <div class="top">
-      <img class="icon" src="/icons/queue-marshal.png" alt="Queue Marshal icon" width="56" height="56" loading="lazy" />
-      <div><h3>Queue Marshal</h3><p class="tag">Skip the queue. Any micro-gig, done today.</p></div>
+    <span class="num mono">01</span>
+    <div class="wname">
+      <img src="/icons/queue-marshal.png" alt="Queue Marshal icon" width="46" height="46" loading="lazy" />
+      <div><h3>Queue Marshal</h3><span class="wtag">Skip the queue. Any micro-gig, done today.</span></div>
     </div>
-    <p class="desc">Hire a verified local Marshal for queues, errands, car wash, shoe cleaning and bins.</p>
-    <div class="badges"><span class="badge">App</span><span class="badge live">Web</span><span class="badge live">Android APK</span></div>
-    <div class="actions"><a class="btn sm solid" href="/app-queue-marshal.html">Details</a><a class="btn sm" href="https://queuemarshal.co.za" target="_blank" rel="noopener">Visit</a></div>
-  </article><article class="card reveal" data-type="app" data-name="study buddy ai homework help that teaches the method. step-by-step homework help for students and parents — not just the answer." data-delay="1">
+    <div class="wmeta"><span class="chip">App</span><span class="chip">Web</span><span class="chip">Android</span></div>
+    <a class="btn sm quick" href="https://queuemarshal.co.za" target="_blank" rel="noopener">Visit ↗</a>
+    <span class="warw" aria-hidden="true">→</span>
+  </article><article class="work-row reveal" data-type="app" data-name="study buddy ai homework help that teaches the method. step-by-step homework help for students and parents — not just the answer.">
     <a class="card-link" href="/app-study-buddy.html" aria-label="Study Buddy details"></a>
-    <div class="top">
-      <img class="icon" src="/icons/study-buddy.png" alt="Study Buddy icon" width="56" height="56" loading="lazy" />
-      <div><h3>Study Buddy</h3><p class="tag">AI homework help that teaches the method.</p></div>
+    <span class="num mono">02</span>
+    <div class="wname">
+      <img src="/icons/study-buddy.png" alt="Study Buddy icon" width="46" height="46" loading="lazy" />
+      <div><h3>Study Buddy</h3><span class="wtag">AI homework help that teaches the method.</span></div>
     </div>
-    <p class="desc">Step-by-step homework help for students and parents — not just the answer.</p>
-    <div class="badges"><span class="badge">App</span><span class="badge live">Web</span><span class="badge live">Google Play</span><span class="badge live">Android APK</span></div>
-    <div class="actions"><a class="btn sm solid" href="/app-study-buddy.html">Details</a><button class="btn sm" data-app="/apps/study-buddy/" data-title="Study Buddy">Open here</button></div>
-  </article><article class="card reveal" data-type="app" data-name="teacher's pet ai planning and classroom help for teachers. lesson plans, assessments and admin support for south african teachers." data-delay="2">
+    <div class="wmeta"><span class="chip">App</span><span class="chip">Web</span><span class="chip">Android</span></div>
+    <button class="btn sm lime quick" data-app="/apps/study-buddy/" data-title="Study Buddy">Open here</button>
+    <span class="warw" aria-hidden="true">→</span>
+  </article><article class="work-row reveal" data-type="app" data-name="teacher's pet ai planning and classroom help for teachers. lesson plans, assessments and admin support for south african teachers.">
     <a class="card-link" href="/app-teachers-pet.html" aria-label="Teacher's Pet AI details"></a>
-    <div class="top">
-      <img class="icon" src="/icons/teachers-pet.png" alt="Teacher's Pet AI icon" width="56" height="56" loading="lazy" />
-      <div><h3>Teacher's Pet AI</h3><p class="tag">Planning and classroom help for teachers.</p></div>
+    <span class="num mono">03</span>
+    <div class="wname">
+      <img src="/icons/teachers-pet.png" alt="Teacher's Pet AI icon" width="46" height="46" loading="lazy" />
+      <div><h3>Teacher's Pet AI</h3><span class="wtag">Planning and classroom help for teachers.</span></div>
     </div>
-    <p class="desc">Lesson plans, assessments and admin support for South African teachers.</p>
-    <div class="badges"><span class="badge">App</span><span class="badge live">Web</span><span class="badge live">Google Play</span><span class="badge live">Android APK</span></div>
-    <div class="actions"><a class="btn sm solid" href="/app-teachers-pet.html">Details</a><button class="btn sm" data-app="/apps/teachers-pet/" data-title="Teacher's Pet AI">Open here</button></div>
-  </article></div>
+    <div class="wmeta"><span class="chip">App</span><span class="chip">Web</span><span class="chip">Android</span></div>
+    <button class="btn sm lime quick" data-app="/apps/teachers-pet/" data-title="Teacher's Pet AI">Open here</button>
+    <span class="warw" aria-hidden="true">→</span>
+  </article><article class="work-row reveal" data-type="app" data-name="ubuntu academic academic support for south african students. study assistance and academic tools for students across south africa.">
+    <a class="card-link" href="/app-ubuntu-academic.html" aria-label="Ubuntu Academic details"></a>
+    <span class="num mono">04</span>
+    <div class="wname">
+      <img src="/icons/ubuntu-academic.png" alt="Ubuntu Academic icon" width="46" height="46" loading="lazy" />
+      <div><h3>Ubuntu Academic</h3><span class="wtag">Academic support for South African students.</span></div>
+    </div>
+    <div class="wmeta"><span class="chip">App</span><span class="chip">Android</span></div>
+    <a class="btn sm quick" href="https://play.google.com/store/apps/details?id=com.nabstertsr.eduassistsouthafrica" target="_blank" rel="noopener">Get app ↗</a>
+    <span class="warw" aria-hidden="true">→</span>
+  </article>
+      </div>
     </div>
   </section>
 </main>
 <footer class="site">
   <div class="wrap row">
-    <div>© <span id="y"></span> Profile Genius · Pretoria, South Africa</div>
+    <div>© <span id="y"></span> Profile Genius® — Pretoria, South Africa</div>
     <div>
       <a href="/">Home</a>
+      <a href="/#work">Work</a>
       <a href="/#repos">GitHub</a>
       <a href="https://queuemarshal.co.za" target="_blank" rel="noopener">Queue Marshal</a>
       <a href="mailto:nabstertsr@gmail.com">Contact</a>
-      <a href="https://www.facebook.com/profile.php?id=61597201450205" target="_blank" rel="noopener">Facebook</a>
     </div>
   </div>
 </footer>
