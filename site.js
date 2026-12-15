@@ -76,18 +76,106 @@
     });
   }
 
-  /* Reveal on scroll */
+  /* Reveal on scroll (staggered for rows and repo cards) */
   const reveals = document.querySelectorAll('.reveal');
   if (reveals.length) {
     if (reduce || !('IntersectionObserver' in window)) reveals.forEach(el => el.classList.add('in'));
     else {
       const io = new IntersectionObserver((entries) => {
+        let batch = 0;
         entries.forEach((entry) => {
-          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          if (el.classList.contains('work-row') || el.classList.contains('repo')) {
+            el.style.transitionDelay = Math.min(batch * 55, 440) + 'ms';
+            batch++;
+          }
+          el.classList.add('in');
+          io.unobserve(el);
         });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
       reveals.forEach(el => io.observe(el));
     }
+  }
+
+  /* Section heading slide-up on scroll */
+  const headings = document.querySelectorAll('.sec-head h2');
+  if (headings.length) {
+    headings.forEach((h) => {
+      const inner = document.createElement('span');
+      inner.className = 'h2-in';
+      inner.innerHTML = h.innerHTML;
+      h.innerHTML = '';
+      h.appendChild(inner);
+      if (reduce || !('IntersectionObserver' in window)) h.classList.add('in');
+    });
+    if (!reduce && 'IntersectionObserver' in window) {
+      const hio = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          hio.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+      headings.forEach(h => hio.observe(h));
+    }
+  }
+
+  /* Scroll-linked marquee: drifts slowly, speeds up and reverses with scroll */
+  const marqueeTrack = document.querySelector('.marquee .track');
+  if (marqueeTrack && !reduce) {
+    marqueeTrack.style.animation = 'none';
+    let mVisible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => { mVisible = entries[0].isIntersecting; }, { rootMargin: '80px 0px' }).observe(marqueeTrack);
+    }
+    let pos = 0;
+    let last = performance.now();
+    const loop = (now) => {
+      requestAnimationFrame(loop);
+      const dt = Math.min(50, now - last) / 1000;
+      last = now;
+      if (!mVisible || document.hidden) return;
+      const half = marqueeTrack.scrollWidth / 2 || 1;
+      const scroll = window.scrollY || 0;
+      const heroH = Math.max(1, window.innerHeight);
+      const speed = 42 + Math.min(320, Math.abs(scroll - (loop.lastScroll || scroll)) * 32);
+      pos = (pos + dt * speed) % half;
+      loop.lastScroll = scroll;
+      const x = -((pos + scroll * 0.55) % half);
+      marqueeTrack.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+    };
+    requestAnimationFrame(loop);
+  }
+
+  /* Gentle hero copy parallax + nav scroll spy */
+  const heroTitle = document.querySelector('.hero-title');
+  const navLinks = Array.from(document.querySelectorAll('.nav a[href*="#"]'));
+  const sections = navLinks.map(a => {
+    const id = (a.getAttribute('href') || '').split('#')[1];
+    return id ? document.getElementById(id) : null;
+  }).filter(Boolean);
+  if ((heroTitle || sections.length) && !reduce) {
+    let sraf = null;
+    const onScroll = () => {
+      if (sraf) return;
+      sraf = requestAnimationFrame(() => {
+        const y = window.scrollY || 0;
+        if (heroTitle) heroTitle.style.transform = `translate3d(0, ${(Math.min(y, 900) * 0.07).toFixed(1)}px, 0)`;
+        let current = null;
+        sections.forEach((sec) => {
+          const r = sec.getBoundingClientRect();
+          if (r.top <= window.innerHeight * 0.42 && r.bottom > window.innerHeight * 0.25) current = sec.id;
+        });
+        navLinks.forEach((a) => {
+          const id = (a.getAttribute('href') || '').split('#')[1];
+          a.classList.toggle('active', !!current && id === current);
+        });
+        sraf = null;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   /* Word-by-word statement reveal on scroll */

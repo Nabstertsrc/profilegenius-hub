@@ -14,7 +14,7 @@
   --radius: 22px;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font-family: "Inter", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
@@ -54,7 +54,7 @@ header.site.scrolled { background: rgba(236,233,226,.82); backdrop-filter: blur(
 .nav { display: flex; align-items: center; gap: 30px; font-size: 14px; font-weight: 500; }
 .nav a { text-decoration: none; color: var(--ink); position: relative; padding: 4px 0; }
 .nav a::after { content: ""; position: absolute; left: 0; bottom: 0; height: 1.5px; width: 0; background: var(--ink); transition: width .25s ease; }
-.nav a:hover::after { width: 100%; }
+.nav a:hover::after, .nav a.active::after { width: 100%; }
 .nav-cta { text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
 .nav-cta span { display: inline-block; transition: transform .25s ease; }
 .nav-cta:hover span { transform: translateX(5px); }
@@ -120,6 +120,9 @@ section { position: relative; padding: 96px 0; }
 .sec-label b { color: var(--ink); font-weight: 600; }
 .sec-head h2 { font-size: clamp(38px, 6.4vw, 92px); line-height: .95; letter-spacing: -.045em; font-weight: 600; margin: 0; }
 .sec-head h2 em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; }
+.sec-head h2 { overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.sec-head h2 .h2-in { display: inline-block; transform: translateY(112%); transition: transform 1.05s cubic-bezier(.19,1,.22,1); will-change: transform; }
+.sec-head h2.in .h2-in { transform: translateY(0); }
 .sec-head p { color: var(--muted); max-width: 440px; margin: 10px 0 0; font-size: 16px; }
 
 /* Manifesto / split text */
@@ -241,6 +244,7 @@ a.dl-item:hover .sub { color: rgba(236,233,226,.7); }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero-title .line > span { transform: none; }
+  .sec-head h2 .h2-in { transform: none; transition: none; }
   .marquee .track { animation: none; }
 }
 
