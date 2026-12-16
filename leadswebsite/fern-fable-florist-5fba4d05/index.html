@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fern &amp; Fable Florist — Florist in Bristol</title>
+<meta name="description" content="Carefully chosen stock, honest advice and a shop worth the trip into town.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fern &amp; Fable Florist — Florist in Bristol">
+<meta property="og:description" content="Carefully chosen stock, honest advice and a shop worth the trip into town.">
+<meta name="theme-color" content="#4338ca">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#4338ca;--pd:#1e1b4b;--a:#fb7185;--bg:#f8f7ff;
+  --soft:#ecebfa;--softer:#f7f6fd;--line:#e0dfe6;
+  --ink:#12161d;--muted:#5a6472;
+  --font:'Segoe UI', system-ui, sans-serif;
+  --radius:18px;
+  --shadow:0 24px 50px -28px rgba(30,27,75,0.35);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+h1,h2,h3{font-family:var(--font);font-weight:600;line-height:1.1;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.ico{flex:none}
+
+.concept{background:var(--pd);color:rgba(255,255,255,0.82);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:9px 16px}
+.concept b{color:#fff;font-weight:600}
+
+.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:28px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--font);font-weight:600;font-size:1.06rem;letter-spacing:-.01em}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--p),var(--pd));color:#fff;display:grid;place-items:center;font-size:1rem}
+.nav nav{display:flex;gap:24px;margin-left:auto;font-size:.94rem;color:var(--muted)}
+.nav nav a:hover{color:var(--p)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--p);color:#fff;padding:14px 22px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid transparent;box-shadow:0 14px 24px -14px rgba(67,56,202,0.8);transition:transform .18s ease,box-shadow .18s ease;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 30px -14px rgba(67,56,202,0.85)}
+.btn.small{padding:10px 16px;font-size:.88rem}
+.btn.ghost{background:transparent;color:var(--p);border-color:rgba(67,56,202,0.35);box-shadow:none}
+.btn.ghost:hover{background:var(--soft)}
+.btn.light{background:#fff;color:var(--pd);box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+.btn.ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.4);box-shadow:none}
+.btn.ghost-light:hover{background:rgba(255,255,255,.1)}
+
+.hero{position:relative;overflow:hidden;padding:76px 0 64px}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto 45%;height:620px;background:radial-gradient(closest-side,rgba(67,56,202,0.28),transparent 72%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto auto -180px -160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(251,113,133,0.22),transparent 70%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+.hero-grid>*{min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--p)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--a);border-radius:2px}
+h1{font-size:clamp(2.5rem,5.4vw,4.15rem);margin:16px 0 18px}
+.lead{font-size:1.13rem;color:var(--muted);max-width:47ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.proof{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:.9rem;color:var(--muted)}
+.proof .stars{display:flex;gap:2px;color:var(--a)}
+.proof b{color:var(--ink)}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow);position:relative;min-width:0;overflow-wrap:anywhere}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+.score{font-family:var(--font);font-size:2.7rem;line-height:1;color:var(--p)}
+.card-top .stars{display:flex;gap:2px;color:var(--a);margin:8px 0 4px}
+.card-top small{color:var(--muted);font-size:.8rem}
+.pill{background:var(--soft);color:var(--p);font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:99px;white-space:nowrap}
+.rows{display:grid;gap:14px;padding:20px 0}
+.row{display:flex;gap:12px;align-items:flex-start;font-size:.92rem;color:var(--muted)}
+.row .ico{color:var(--p);margin-top:2px}
+.row b{display:block;color:var(--ink);font-weight:600;font-size:.86rem;letter-spacing:.01em}
+.map-art{position:relative;height:132px;border-radius:14px;overflow:hidden;background:
+  linear-gradient(rgba(67,56,202,0.07) 1px,transparent 1px) 0 0/100% 26px,
+  linear-gradient(90deg,rgba(67,56,202,0.07) 1px,transparent 1px) 0 0/26px 100%,
+  linear-gradient(140deg,var(--soft),#fff)}
+.map-art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 46%,rgba(255,255,255,0.85) 46.5%,rgba(255,255,255,0.85) 52%,transparent 52.5%)}
+.pin{position:absolute;left:calc(50% - 17px);top:calc(50% - 24px);width:34px;height:34px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;box-shadow:0 10px 20px -8px rgba(30,27,75,0.6);z-index:2}
+.map-link{position:absolute;inset:auto 10px 10px auto;z-index:3;background:#fff;border:1px solid var(--line);padding:6px 10px;border-radius:9px;font-size:.75rem;font-weight:600;color:var(--p);display:flex;align-items:center;gap:5px}
+
+.strip{background:rgba(67,56,202,0.055);border-block:1px solid var(--line)}
+.strip-in{display:flex;flex-wrap:wrap;gap:10px 38px;justify-content:space-between;padding:18px 0}
+.strip span{display:flex;align-items:center;gap:9px;font-size:.88rem;font-weight:600;color:var(--p)}
+.strip .ico{color:var(--a)}
+
+section.block{padding:78px 0}
+.sec-head{max-width:60ch;margin-bottom:38px}
+.sec-head .eyebrow{color:var(--p)}
+h2{font-size:clamp(1.75rem,3.1vw,2.5rem);margin:12px 0 12px}
+.sec-head p{color:var(--muted)}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;transition:transform .2s ease,box-shadow .2s ease}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.svc .icon-wrap{width:46px;height:46px;border-radius:13px;background:var(--soft);color:var(--p);display:grid;place-items:center;margin-bottom:16px}
+.svc h3{font-size:1.06rem;margin-bottom:6px;letter-spacing:-.01em}
+.svc p{font-size:.9rem;color:var(--muted)}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.visual{position:relative;min-height:360px;border-radius:26px;background:linear-gradient(150deg,var(--p),var(--pd));overflow:hidden;box-shadow:var(--shadow)}
+.visual::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 78% 18%,rgba(251,113,133,0.55),transparent 42%),
+  radial-gradient(circle at 12% 88%,rgba(255,255,255,0.16),transparent 46%)}
+.visual .quote{position:absolute;inset:auto 24px 24px 24px;background:rgba(255,255,255,0.94);border-radius:16px;padding:20px 22px;backdrop-filter:blur(4px)}
+.visual .quote .stars{display:flex;gap:2px;color:var(--a);margin-bottom:8px}
+.visual .quote p{font-size:.92rem;color:#2c3440;font-style:italic}
+.visual .quote small{display:block;margin-top:10px;font-size:.76rem;color:#6b7480}
+.visual .big{position:absolute;top:26px;left:26px;color:rgba(255,255,255,.92);font-family:var(--font);font-size:1.35rem;letter-spacing:-.01em}
+.about p{color:var(--muted);margin-bottom:18px}
+.checks{display:grid;gap:12px;margin-top:6px}
+.checks li{list-style:none;display:flex;gap:11px;align-items:flex-start;font-size:.94rem}
+.checks .ico{color:var(--p);margin-top:3px}
+
+.reviews{background:#fff;border-block:1px solid var(--line)}
+.rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rev{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--bg)}
+.rev .stars{display:flex;gap:2px;color:var(--a);margin-bottom:12px}
+.rev p{font-family:var(--font);font-size:1.04rem;line-height:1.55;margin-bottom:16px}
+.rev .who{display:flex;align-items:center;gap:11px;font-size:.84rem;color:var(--muted)}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--p);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.tag{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+
+.contact{background:var(--pd);color:#fff;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:-40% 55% auto -10%;height:520px;background:radial-gradient(closest-side,rgba(67,56,202,0.75),transparent 70%)}
+.contact-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:76px 0}
+.contact h2{color:#fff}
+.contact p{color:rgba(255,255,255,.72);max-width:44ch}
+.contact-lines{display:grid;gap:16px;margin:28px 0 30px}
+.contact-lines .row{color:rgba(255,255,255,.7)}
+.contact-lines .row b{color:#fff}
+.contact-lines .ico{color:var(--a)}
+.contact-lines a{font-family:var(--font);font-size:1.5rem;color:#fff}
+.contact .btn.ghost-light .ico{color:#fff}
+.info-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:26px}
+.info-card h3{font-size:1.05rem;margin-bottom:14px;color:#fff}
+.info-card .hours{display:grid;gap:9px;font-size:.9rem;color:rgba(255,255,255,.75)}
+.info-card .hours div{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(255,255,255,.14);padding-bottom:8px}
+.info-card .hours b{color:#fff;font-weight:600}
+.badge-line{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:.78rem;color:rgba(255,255,255,.6)}
+
+footer{padding:38px 0 46px;font-size:.82rem;color:var(--muted)}
+.foot-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
+.disc{max-width:64ch;background:rgba(255,255,255,0.6);border:1px solid var(--line);border-radius:12px;padding:14px 16px;line-height:1.5}
+.disc b{color:var(--ink)}
+.disc a{color:var(--p);text-decoration:underline;text-underline-offset:2px}
+.credit{font-size:.78rem;color:var(--muted);margin-top:12px}
+
+.mobile-cta{display:none;position:fixed;inset:auto 0 0 0;z-index:50;background:rgba(255,255,255,0.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px}
+.mobile-cta .btn{flex:1;justify-content:center}
+.mobile-cta .btn.ghost{background:var(--soft)}
+
+.reveal{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal{animation:none}.btn{transition:none}}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr;gap:34px}
+  .contact-in{grid-template-columns:1fr;gap:32px}
+  .nav nav{display:none}
+}
+@media (max-width:720px){
+  .rev-grid{grid-template-columns:1fr}
+  .mobile-cta{display:flex}
+  body{padding-bottom:74px}
+  section.block{padding:56px 0}
+  .hero{padding:48px 0 44px}
+  .nav-in{gap:12px}
+  .nav .btn{display:none}
+  .strip-in{gap:10px 20px;justify-content:flex-start}
+  .grid-4{grid-template-columns:1fr}
+}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Fern & Fable Florist","description":"A family-run shop in Bristol. The stock changes with the seasons, the advice is free, and if we don't have it we will happily point you to someone who does.","address":{"@type":"PostalAddress","streetAddress":"9 Colston Ave, Bristol BS1 4ST","addressLocality":"Bristol","addressCountry":"GB"},"telephone":"+441632960377","aggregateRating":{"@type":"AggregateRating","ratingValue":4.8,"reviewCount":57},"hasMap":"https://www.google.com/maps/search/?api=1&query=Fern%20%26%20Fable%20Florist%209%20Colston%20Ave%2C%20Bristol%20BS1%204ST"}</script>
+</head>
+<body>
+<div class="concept"><b>Free design concept</b> · not a live website · prepared without commission · removed 19 December</div>
+
+<header class="nav">
+  <div class="container nav-in">
+    <a class="brand" href="#top"><span class="mark">F</span>Fern &amp; Fable Florist</a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn small" href="tel:+441632960377"><svg class="ico " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 8l-2 1.6a12 12 0 0 0 5.4 5.4L14 13l4.5 2.4a2 2 0 0 1 1 2.2l-.5 2a2 2 0 0 1-2 1.5A16.5 16.5 0 0 1 3.9 5.9a2 2 0 0 1 1.5-2l2-.5a2 2 0 0 1 .2 0Z"/></svg> Call now</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Independent &amp; local · Bristol</span>
+        <h1>Fern &amp; Fable Florist</h1>
+        <p class="lead">Carefully chosen stock, honest advice and a shop worth the trip into town.</p>
+        <div class="cta-row">
+          <a class="btn" href="#contact"><svg class="ico " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg> Visit the shop</a>
+          <a class="btn ghost" href="tel:+441632960377"><svg class="ico " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 8l-2 1.6a12 12 0 0 0 5.4 5.4L14 13l4.5 2.4a2 2 0 0 1 1 2.2l-.5 2a2 2 0 0 1-2 1.5A16.5 16.5 0 0 1 3.9 5.9a2 2 0 0 1 1.5-2l2-.5a2 2 0 0 1 .2 0Z"/></svg> Get in touch</a>
+        </div>
+        <div class="proof">
+          <span class="stars"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg></span><b>4.8</b> · 57 Google reviews
+        </div>
+      </div>
+
+      <aside class="card reveal" style="animation-delay:.08s">
+        <div class="card-top">
+          <div>
+            <div class="score">4.8</div><div class="stars"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg></div><small>57 reviews on Google</small>
+          </div>
+          <span class="pill">Taking bookings</span>
+        </div>
+        <div class="rows">
+          <div class="row"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M12 6.8V12l3.4 2.2"/></svg><div><b>Opening hours</b>Mon–Sat · 9am – 5:30pm</div></div>
+          <div class="row"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Find us</b>9 Colston Ave, Bristol BS1 4ST</div></div>
+          <div class="row"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 8l-2 1.6a12 12 0 0 0 5.4 5.4L14 13l4.5 2.4a2 2 0 0 1 1 2.2l-.5 2a2 2 0 0 1-2 1.5A16.5 16.5 0 0 1 3.9 5.9a2 2 0 0 1 1.5-2l2-.5a2 2 0 0 1 .2 0Z"/></svg><div><b>Call us</b><a href="tel:+441632960377" style="color:var(--p);font-weight:600">+44 1632 960377</a></div></div>
+        </div>
+        <div class="map-art">
+          <span class="pin"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Fern%20%26%20Fable%20Florist%209%20Colston%20Ave%2C%20Bristol%20BS1%204ST" target="_blank" rel="noopener">Open in Maps <svg class="ico " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="container strip-in">
+      <span><svg class="ico " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg> Open 7 days</span><span><svg class="ico " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg> Price match</span><span><svg class="ico " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg> Support local</span>
+      <span><svg class="ico " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg> Bristol based</span>
+    </div>
+  </div>
+
+  <section class="block" id="services">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">What we do</span>
+        <h2>Everything you'd expect — done properly</h2>
+        <p>A short, honest list. If you need something that isn't here, just ask.</p>
+      </div>
+      <div class="grid-4">
+        <article class="svc reveal" style="animation-delay:0s">
+          <div class="icon-wrap"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg></div>
+          <h3>Hand-picked stock</h3>
+          <p>Chosen by people who use it themselves.</p>
+        </article><article class="svc reveal" style="animation-delay:0.06s">
+          <div class="icon-wrap"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V6.5h10.5v10M13.5 9.5h3.8l3.2 3.4v3.6h-3"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div>
+          <h3>Local delivery</h3>
+          <p>Free delivery within Bristol on orders over $50.</p>
+        </article><article class="svc reveal" style="animation-delay:0.12s">
+          <div class="icon-wrap"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M3.5 12.5h17M12 8.5V20.5"/><path d="M12 8.5S10.5 3 7.8 3.4C5.8 3.7 6 7 8.5 8.5Zm0 0S13.5 3 16.2 3.4c2 .3 1.8 3.6-.7 5.1Z"/></svg></div>
+          <h3>Gift wrapping</h3>
+          <p>Done in-store, no charge, no fuss.</p>
+        </article><article class="svc reveal" style="animation-delay:0.18s">
+          <div class="icon-wrap"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
+          <h3>Click &amp; collect</h3>
+          <p>Reserve online, pick up the same day.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="container about">
+      <div class="visual reveal">
+        <span class="big">Bristol</span>
+        <div class="quote">
+          <div class="stars"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg></div>
+          <p>“Wonderful little shop with things you won&#39;t find online. Staff know their stock inside out.”</p>
+          <small>Google reviewer · sample review</small>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">About us</span>
+        <h2>Local, independent, and easy to reach</h2>
+        <p>A family-run shop in Bristol. The stock changes with the seasons, the advice is free, and if we don&#39;t have it we will happily point you to someone who does.</p>
+        <ul class="checks">
+          <li><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg> <span><b>Open 7 days</b> — part of what keeps people coming back.</span></li>
+          <li><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg> <span><b>Clear pricing up front</b>, agreed before any work starts.</span></li>
+          <li><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg> <span><b>Actually answers the phone</b> — or replies the same day.</span></li>
+        </ul>
+        <div class="cta-row"><a class="btn" href="#contact">Visit the shop <svg class="ico " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reviews" id="reviews">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">4.8 out of 5 on Google</span>
+        <h2>What Bristol says about us</h2>
+      </div>
+      <div class="rev-grid">
+        <figure class="rev">
+          <div class="stars"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg></div>
+          <blockquote><p>“Wonderful little shop with things you won&#39;t find online. Staff know their stock inside out.”</p></blockquote>
+          <figcaption class="who"><span class="avatar">G</span><div>Google reviewer<br><span style="font-size:.76rem">Sample review — yours replaces it</span></div></figcaption>
+        </figure><figure class="rev">
+          <div class="stars"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg></div>
+          <blockquote><p>“Helpful, honest advice and they gift-wrapped it for free. Will be back.”</p></blockquote>
+          <figcaption class="who"><span class="avatar">L</span><div>Local Guide · 5★<br><span style="font-size:.76rem">Sample review — yours replaces it</span></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container contact-in">
+      <div>
+        <span class="eyebrow" style="color:var(--a)">Get in touch</span>
+        <h2>Ready when you are</h2>
+        <p>Call, message or drop in — whichever is easiest. We'll get straight back to you.</p>
+        <div class="contact-lines">
+          <div class="row"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 8l-2 1.6a12 12 0 0 0 5.4 5.4L14 13l4.5 2.4a2 2 0 0 1 1 2.2l-.5 2a2 2 0 0 1-2 1.5A16.5 16.5 0 0 1 3.9 5.9a2 2 0 0 1 1.5-2l2-.5a2 2 0 0 1 .2 0Z"/></svg><div><b>Phone</b><a href="tel:+441632960377">+44 1632 960377</a></div></div>
+          <div class="row"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Address</b>9 Colston Ave, Bristol BS1 4ST</div></div>
+        </div>
+        <div class="cta-row">
+          <a class="btn light" href="tel:+441632960377"><svg class="ico " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 8l-2 1.6a12 12 0 0 0 5.4 5.4L14 13l4.5 2.4a2 2 0 0 1 1 2.2l-.5 2a2 2 0 0 1-2 1.5A16.5 16.5 0 0 1 3.9 5.9a2 2 0 0 1 1.5-2l2-.5a2 2 0 0 1 .2 0Z"/></svg> Call now</a>
+          <a class="btn ghost-light" href="https://wa.me/441632960377" target="_blank" rel="noopener"><svg class="ico " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M8.6 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6a7 7 0 0 0 3.2 2.7c.3.1.4 0 .6-.1l.8-.9c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3.1.7-.2 1.6-.7 2-.6.5-1.4.7-2.3.5a9.4 9.4 0 0 1-6.6-6.1c-.3-.9-.2-1.7.2-2.3Z"/></svg> WhatsApp</a>
+          <a class="btn ghost-light" href="https://www.google.com/maps/search/?api=1&query=Fern%20%26%20Fable%20Florist%209%20Colston%20Ave%2C%20Bristol%20BS1%204ST" target="_blank" rel="noopener"><svg class="ico " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg> Directions</a>
+        </div>
+      </div>
+      <div class="info-card reveal">
+        <h3>Good to know</h3>
+        <div class="hours">
+          <div><span>Opening hours</span><b>Mon–Sat · 9am – 5:30pm</b></div>
+          <div><span>Based in</span><b>Bristol</b></div>
+          <div><span>Enquiries</span><b>Call or WhatsApp</b></div>
+        </div>
+        <div class="badge-line"><svg class="ico " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg> Open 7 days</div>
+        <div class="badge-line"><svg class="ico " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9Z"/></svg> 4.8 from 57 Google reviews</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p class="disc"><b>This is a free design concept, not a live site.</b> It was put together for Fern &amp; Fable Florist by Alex at Northline Studio, using only publicly listed information. Fern &amp; Fable Florist has not commissioned, approved or paid for this page. It is a temporary preview and will be deleted automatically on <b>19 December</b>. If you'd like it taken down sooner, or changed, <a href="mailto:alex@northline.studio?subject=Remove%20preview%3A%20Fern%20%26%20Fable%20Florist&body=Please%20remove%20the%20concept%20page%20and%20my%20details%20from%20your%20list.">click here</a> and it's gone — no questions asked.</p>
+    <div class="foot-grid">
+      <div>
+        <div class="credit">Concept by Alex · Northline Studio · profilegenius.fun</div>
+      </div>
+      <div style="text-align:right">
+        <div>Fern &amp; Fable Florist · Bristol</div>
+        <div class="credit">© 2026 · Preview only</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn" href="tel:+441632960377"><svg class="ico " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 8l-2 1.6a12 12 0 0 0 5.4 5.4L14 13l4.5 2.4a2 2 0 0 1 1 2.2l-.5 2a2 2 0 0 1-2 1.5A16.5 16.5 0 0 1 3.9 5.9a2 2 0 0 1 1.5-2l2-.5a2 2 0 0 1 .2 0Z"/></svg> Call</a>
+  <a class="btn ghost" href="https://wa.me/441632960377" target="_blank" rel="noopener"><svg class="ico " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M8.6 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6a7 7 0 0 0 3.2 2.7c.3.1.4 0 .6-.1l.8-.9c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3.1.7-.2 1.6-.7 2-.6.5-1.4.7-2.3.5a9.4 9.4 0 0 1-6.6-6.1c-.3-.9-.2-1.7.2-2.3Z"/></svg> WhatsApp</a>
+  <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Fern%20%26%20Fable%20Florist%209%20Colston%20Ave%2C%20Bristol%20BS1%204ST" target="_blank" rel="noopener"><svg class="ico " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg> Map</a>
+</div>
+</body>
+</html>
