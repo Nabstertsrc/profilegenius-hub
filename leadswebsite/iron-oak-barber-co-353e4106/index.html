@@ -519,9 +519,17 @@ function miniLottie(canvas,data,reduced){
   var d=LO[c.getAttribute("data-anim")];if(!d)return;
   var p=miniLottie(c,d,reduced);
   if(reduced)return;
+  var seen=false;
+  // Only pause after a real intersection: IO fires one initial callback while
+  // the page is still laying out, and pausing on that would freeze frame 0.
   var vis=new IntersectionObserver(function(es){es.forEach(function(e){
-   if(e.isIntersecting)p.play();else p.pause();});},{threshold:0});
-  vis.observe(c);});
+   if(e.isIntersecting){seen=true;p.play();}
+   else if(seen){p.pause();}
+  });},{threshold:0});
+  vis.observe(c);
+  document.addEventListener("visibilitychange",function(){
+   if(document.hidden)p.pause();else if(seen)p.play();});
+ });
 })();
 
 </script>
